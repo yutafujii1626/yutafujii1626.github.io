@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d14">
+<meta name="robots" content="noindex,nofollow">
+<title>ペンライト・サバイバル</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a year-end party game played in a dim lounge, loud and bright
+   IDEA a concert penlight / cheering board: every phone becomes a glowing answer card raised on the host's cue
+   PICTURE the answer pad itself: six saturated stage-colour tiles filling the phone, each opening a full-screen glow
+   COLOUR night ground #0b0d14, warm white ink, six stage colours red blue yellow green purple orange
+   TYPE Dela Gothic One for letters and title + the phone's own Japanese sans for text
+   LAYOUT one column at every width: title bar with mode switch, 2x3 pad filling the first screen, how-to below */
+:root{color-scheme:dark;--bg:#0b0d14;--panel:#151926;--line:#2a3042;--ink:#f4f1ea;--sub:#a9aec0;--A:#ff3b30;--B:#0a84ff;--C:#ffd60a;--D:#30d158;--E:#bf5af2;--F:#ff9f0a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:620px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.app{min-height:100svh;display:flex;flex-direction:column;padding-top:calc(env(safe-area-inset-top,0px) + 14px)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand i{width:14px;height:14px;border-radius:50%;background:conic-gradient(var(--A),var(--F),var(--C),var(--D),var(--B),var(--E),var(--A));box-shadow:0 0 14px #ff9f0a88;flex:none}
+h1{font:400 clamp(24px,6.4vw,34px)/1.05 "Dela Gothic One",system-ui,sans-serif;letter-spacing:-.01em;margin:0}
+.cue{margin:6px 0 12px;color:var(--sub);font-size:14px}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.modes button{font:700 15px/1 system-ui,sans-serif;color:var(--sub);background:none;border:0;border-radius:10px;min-height:42px;cursor:pointer}
+.modes button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.modes button:focus-visible,.tile:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.pad{flex:1;display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(112px,1fr);padding:12px 0 calc(env(safe-area-inset-bottom,0px) + 16px)}
+.pad.ox,.pad.light{grid-template-columns:minmax(0,1fr)}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:20px;background:var(--c);color:var(--t,#fff);cursor:pointer;overflow:hidden;box-shadow:inset 0 -6px 0 #0003,0 0 28px color-mix(in srgb,var(--c) 35%,transparent);transition:transform .08s}
+.tile::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 30% 15%,#fff5,transparent 55%);pointer-events:none}
+.tile:active{transform:scale(.97)}
+.tile b{font:400 clamp(52px,11vh,120px)/1 "Dela Gothic One",system-ui,sans-serif;position:relative}
+.tile span{font-weight:800;font-size:15px;position:relative;opacity:.92}
+.tile.rain{background:linear-gradient(135deg,var(--A),var(--F),var(--C),var(--D),var(--B),var(--E));--t:#fff}
+.tile.rain b{font-size:clamp(30px,7vh,52px);text-align:center;line-height:1.15;text-shadow:0 2px 12px #0006}
+.tile.rain span{font-size:16px;text-shadow:0 1px 6px #0007;text-align:center;padding:0 16px}
+.how{padding-block:28px 48px;border-top:1px solid var(--line)}
+.how h2{font:400 22px/1.2 "Dela Gothic One",system-ui,sans-serif;margin:0 0 14px}
+.how ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:10px}
+.how li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
+.how li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--panel);border:1px solid var(--line);font:400 16px/1 "Dela Gothic One",system-ui,sans-serif}
+.how li p{margin:5px 0 0}
+.tips{margin:20px 0 0;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;color:var(--sub);font-size:14px;display:grid;gap:4px}
+.glow{position:fixed;inset:0;z-index:50;display:grid;place-items:center;align-content:center;gap:4px;background:var(--c);color:var(--t,#fff);cursor:pointer;user-select:none;-webkit-user-select:none;padding:env(safe-area-inset-top,0px) 16px env(safe-area-inset-bottom,0px)}
+.glow[hidden]{display:none}
+.glow::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 45%,#ffffff70,transparent 70%);animation:breathe 2.4s ease-in-out infinite;pointer-events:none}
+.glow .big{font:400 min(62vh,78vw)/1 "Dela Gothic One",system-ui,sans-serif;position:relative}
+.glow .nm{font-weight:900;font-size:clamp(24px,6vw,40px);position:relative}
+.glow .back{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);text-align:center;font-size:14px;font-weight:700;opacity:.7}
+.glow.rain{animation:rainbow 7.2s linear infinite;--t:#fff}
+.glow.rain .big{font-size:min(30vh,34vw);text-shadow:0 4px 30px #0005}
+@keyframes breathe{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes rainbow{0%,100%{background:var(--A)}17%{background:var(--F)}33%{background:var(--C)}50%{background:var(--D)}67%{background:var(--B)}83%{background:var(--E)}}
+@media(prefers-reduced-motion:reduce){.glow::after{animation:none;opacity:.7}.glow.rain{animation-duration:24s}}
+@media(max-height:620px){.cue{display:none}}
+</style>
+<style>[hidden]{display:none!important}</style>
+</head>
+<body>
+
+<div class="wrap app">
+  <div class="brand"><i></i><h1>ペンライト・サバイバル</h1></div>
+  <p class="cue">卓で相談して、司会の「せーの！」で掲げよう</p>
+  <div class="modes" role="tablist" aria-label="回答の種類">
+    <button role="tab" id="m-six" data-mode="six" aria-selected="true">6択</button>
+    <button role="tab" id="m-ox" data-mode="ox" aria-selected="false">○×</button>
+    <button role="tab" id="m-light" data-mode="light" aria-selected="false">ペンライト</button>
+  </div>
+  <main class="pad" id="pad" aria-live="polite"></main>
+</div>
+
+<section class="wrap how">
+  <h2>遊び方</h2>
+  <ol>
+    <li><p>司会が問題と選択肢を読み上げます。6択はA〜F、○×問題もあります。</p></li>
+    <li><p>卓で相談します。答えは一人ひとり違っていてもOKです。</p></li>
+    <li><p>自分の答えの色をタップして、画面を光らせます。</p></li>
+    <li><p>司会の「せーの！」で、スマホを頭の上に掲げます。</p></li>
+    <li><p>不正解の人はスマホを伏せて観戦。卓の全員が伏せたら、その卓は脱落です。</p></li>
+    <li><p>ときどき敗者復活戦あり。最後に光っているスマホが一番多い卓が優勝です。</p></li>
+  </ol>
+  <div class="tips">
+    <div>画面の明るさは最大がおすすめです。</div>
+    <div>光らせた画面は、タップすると選び直せます。</div>
+    <div>乾杯や優勝発表のときは「ペンライト」で、みんなで振ってください。</div>
+  </div>
+</section>
+
+<div class="glow" id="glow" hidden role="button" tabindex="0" aria-label="タップで戻る">
+  <div class="big" id="big"></div>
+  <div class="nm" id="nm"></div>
+  <div class="back">タップで戻る</div>
+</div>
+
+<script>
+{
+  const SIX = [
+    {k: "A", n: "赤", c: "--A"}, {k: "B", n: "青", c: "--B"}, {k: "C", n: "黄", c: "--C", t: "#1a1400"},
+    {k: "D", n: "緑", c: "--D", t: "#04210d"}, {k: "E", n: "紫", c: "--E"}, {k: "F", n: "オレンジ", c: "--F", t: "#2a1600"}
+  ];
+  const OX = [{k: "○", n: "マル（赤）", c: "--A"}, {k: "×", n: "バツ（青）", c: "--B"}];
+  const pad = document.getElementById("pad");
+  const glow = document.getElementById("glow");
+  const big = document.getElementById("big");
+  const nm = document.getElementById("nm");
+  const tabs = [...document.querySelectorAll(".modes button")];
+  let mode = "six";
+  let lock = null;
+
+  const tileHTML = (o, i) =>
+    `<button class="tile" data-i="${i}" style="--c:var(${o.c});${o.t ? "--t:" + o.t : ""}" aria-label="${o.k} ${o.n}を光らせる"><b>${o.k}</b><span>${o.n}</span></button>`;
+
+  function render() {
+    pad.className = "pad " + mode;
+    tabs.forEach(b => b.setAttribute("aria-selected", String(b.dataset.mode === mode)));
+    if (mode === "light") {
+      pad.innerHTML = `<button class="tile rain" data-i="rain" aria-label="ペンライトを点ける"><b>ペンライトを<br>点ける</b><span>乾杯や優勝発表のときに、みんなで振ろう</span></button>`;
+    } else {
+      pad.innerHTML = (mode === "six" ? SIX : OX).map(tileHTML).join("");
+    }
+  }
+
+  async function keepAwake() {
+    try { if (!lock && navigator.wakeLock) { lock = await navigator.wakeLock.request("screen"); lock.addEventListener("release", () => { lock = null; }); } } catch (e) { lock = null; }
+  }
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && !glow.hidden) keepAwake(); });
+
+  function show(o) {
+    glow.classList.toggle("rain", !o);
+    if (o) {
+      glow.style.setProperty("--c", `var(${o.c})`);
+      glow.style.setProperty("--t", o.t || "#fff");
+      big.textContent = o.k;
+      nm.textContent = o.n;
+    } else {
+      glow.style.removeProperty("--c");
+      glow.style.removeProperty("--t");
+      big.textContent = "♪";
+      nm.textContent = "";
+    }
+    glow.hidden = false;
+    glow.focus({preventScroll: true});
+    try { navigator.vibrate && navigator.vibrate(25); } catch (e) {}
+    keepAwake();
+    try { const r = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); if (r && r.catch) r.catch(() => {}); } catch (e) {}
+  }
+
+  function hide() {
+    glow.hidden = true;
+    try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {}); } catch (e) {}
+  }
+
+  pad.addEventListener("click", e => {
+    const b = e.target.closest(".tile");
+    if (!b) return;
+    const i = b.dataset.i;
+    show(i === "rain" ? null : (mode === "six" ? SIX : OX)[+i]);
+  });
+  glow.addEventListener("click", hide);
+  glow.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " " || e.key === "Escape") { e.preventDefault(); hide(); } });
+  tabs.forEach(b => b.addEventListener("click", () => {
+    mode = b.dataset.mode;
+    try { localStorage.setItem("penlight-mode", mode); } catch (e) {}
+    render();
+  }));
+
+  function start(data) {
+    let saved = null;
+    try { saved = localStorage.getItem("penlight-mode"); } catch (e) {}
+    mode = (data && data.mode) || (["six", "ox", "light"].includes(saved) ? saved : "six");
+    render();
+  }
+  start({});
+}
+</script>
+
+</body>
+</html>
