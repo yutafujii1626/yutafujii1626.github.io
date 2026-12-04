@@ -5,180 +5,1144 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0d14">
 <meta name="robots" content="noindex,nofollow">
-<title>ペンライト・サバイバル</title>
+<title>忘年会スマホゲーム</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: a year-end party game played in a dim lounge, loud and bright
-   IDEA a concert penlight / cheering board: every phone becomes a glowing answer card raised on the host's cue
-   PICTURE the answer pad itself: six saturated stage-colour tiles filling the phone, each opening a full-screen glow
+/* VOICE occasion: a year-end party in a dim lounge, played on everyone's phone after scanning one QR code
+   IDEA one page, six party games; every phone becomes a prop (glowing card, flip board, hand bell, stopwatch, bingo card)
    COLOUR night ground #0b0d14, warm white ink, six stage colours red blue yellow green purple orange
-   TYPE Dela Gothic One for letters and title + the phone's own Japanese sans for text
-   LAYOUT one column at every width: title bar with mode switch, 2x3 pad filling the first screen, how-to below */
-:root{color-scheme:dark;--bg:#0b0d14;--panel:#151926;--line:#2a3042;--ink:#f4f1ea;--sub:#a9aec0;--A:#ff3b30;--B:#0a84ff;--C:#ffd60a;--D:#30d158;--E:#bf5af2;--F:#ff9f0a}
+   TYPE Dela Gothic One for titles and big glyphs + the phone's own Japanese sans for text
+   LAYOUT one column at every width: menu of games, each game = back link, title, the prop, how-to below */
+:root{color-scheme:dark;--bg:#0b0d14;--panel:#151926;--panel2:#1d2233;--line:#2a3042;--ink:#f4f1ea;--sub:#a9aec0;--A:#ff3b30;--B:#0a84ff;--C:#ffd60a;--D:#30d158;--E:#bf5af2;--F:#ff9f0a;--dela:"Dela Gothic One",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
 .wrap{max-width:620px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.app{min-height:100svh;display:flex;flex-direction:column;padding-top:calc(env(safe-area-inset-top,0px) + 14px)}
-.brand{display:flex;align-items:center;gap:10px}
-.brand i{width:14px;height:14px;border-radius:50%;background:conic-gradient(var(--A),var(--F),var(--C),var(--D),var(--B),var(--E),var(--A));box-shadow:0 0 14px #ff9f0a88;flex:none}
-h1{font:400 clamp(24px,6.4vw,34px)/1.05 "Dela Gothic One",system-ui,sans-serif;letter-spacing:-.01em;margin:0}
-.cue{margin:6px 0 12px;color:var(--sub);font-size:14px}
+.view{display:none;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 40px)}
+.view.on{display:block}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:calc(env(safe-area-inset-top,0px) + 12px)}
+.backlink{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px 0 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--sub);font-weight:800;font-size:14px;text-decoration:none}
+.kicker{display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px;color:var(--sub);letter-spacing:.04em;min-height:38px}
+.dot{width:14px;height:14px;border-radius:50%;background:conic-gradient(var(--A),var(--F),var(--C),var(--D),var(--B),var(--E),var(--A));box-shadow:0 0 14px #ff9f0a88;flex:none}
+h1{font:400 clamp(26px,7vw,36px)/1.12 var(--dela);letter-spacing:-.01em;margin:14px 0 0}
+.cue{margin:8px 0 16px;color:var(--sub);font-size:14.5px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:58px;padding:0 18px;margin-top:12px;border:0;border-radius:16px;background:var(--ink);color:var(--bg);font:400 20px/1 var(--dela)}
+.btn:active{transform:scale(.98)}
+.btn.sub{background:var(--panel);color:var(--ink);border:1px solid var(--line);font:800 16px/1.2 system-ui,sans-serif;min-height:52px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.linkbtn{background:none;border:0;padding:10px 0;color:var(--sub);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.how{margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+.how h2{font:400 21px/1.2 var(--dela);margin:0 0 14px}
+.how ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:10px}
+.how li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
+.how li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--panel);border:1px solid var(--line);font:400 16px/1 var(--dela)}
+.how li p{margin:5px 0 0}
+.tips{margin:20px 0 0;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;color:var(--sub);font-size:14px;display:grid;gap:4px}
+.tips b{color:var(--ink)}
+.notice{margin:0 0 14px;padding:12px 14px;border-radius:14px;background:#ff9f0a1f;border:1px solid #ff9f0a66;color:#ffd9a3;font-weight:800;font-size:14.5px}
+.lbl{display:block;font-weight:800;margin:0 0 8px}
+.lbl small,.row small{display:block;font-weight:500;font-size:12.5px;color:var(--sub);line-height:1.4}
+
+/* メニュー */
+.games{display:grid;gap:10px}
+.game{display:grid;grid-template-columns:60px minmax(0,1fr) auto;align-items:center;gap:14px;padding:12px 14px 12px 12px;border-radius:18px;background:var(--panel);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.game:active{transform:scale(.985)}
+.game b{display:grid;place-items:center;width:60px;height:60px;border-radius:16px;background:var(--c);color:var(--t,#fff);font:400 26px/1 var(--dela);box-shadow:0 0 22px color-mix(in srgb,var(--c) 40%,transparent)}
+.game b.rain{background:conic-gradient(from 200deg,var(--A),var(--F),var(--C),var(--D),var(--B),var(--E),var(--A));text-shadow:0 1px 8px #0006}
+.game strong{display:block;font-size:17px;font-weight:900;line-height:1.3}
+.game small{display:block;color:var(--sub);font-size:13px;line-height:1.45;margin-top:2px}
+.game::after{content:"›";font-size:26px;color:var(--sub);line-height:1}
+.mclink{display:block;text-align:center;margin-top:18px;padding:8px;color:var(--sub);font-size:14px}
+
+/* ペンライト */
+.penapp{min-height:100svh;display:flex;flex-direction:column}
 .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
-.modes button{font:700 15px/1 system-ui,sans-serif;color:var(--sub);background:none;border:0;border-radius:10px;min-height:42px;cursor:pointer}
+.modes button{font:700 15px/1 system-ui,sans-serif;color:var(--sub);background:none;border:0;border-radius:10px;min-height:42px}
 .modes button[aria-selected=true]{background:var(--ink);color:var(--bg)}
-.modes button:focus-visible,.tile:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.pad{flex:1;display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(112px,1fr);padding:12px 0 calc(env(safe-area-inset-bottom,0px) + 16px)}
+.pad{flex:1;display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(112px,1fr);padding:12px 0 16px}
 .pad.ox,.pad.light{grid-template-columns:minmax(0,1fr)}
-.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:20px;background:var(--c);color:var(--t,#fff);cursor:pointer;overflow:hidden;box-shadow:inset 0 -6px 0 #0003,0 0 28px color-mix(in srgb,var(--c) 35%,transparent);transition:transform .08s}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:20px;background:var(--c);color:var(--t,#fff);overflow:hidden;box-shadow:inset 0 -6px 0 #0003,0 0 28px color-mix(in srgb,var(--c) 35%,transparent);transition:transform .08s}
 .tile::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 30% 15%,#fff5,transparent 55%);pointer-events:none}
 .tile:active{transform:scale(.97)}
-.tile b{font:400 clamp(52px,11vh,120px)/1 "Dela Gothic One",system-ui,sans-serif;position:relative}
+.tile b{font:400 clamp(52px,11vh,120px)/1 var(--dela);position:relative}
 .tile span{font-weight:800;font-size:15px;position:relative;opacity:.92}
 .tile.rain{background:linear-gradient(135deg,var(--A),var(--F),var(--C),var(--D),var(--B),var(--E));--t:#fff}
 .tile.rain b{font-size:clamp(30px,7vh,52px);text-align:center;line-height:1.15;text-shadow:0 2px 12px #0006}
 .tile.rain span{font-size:16px;text-shadow:0 1px 6px #0007;text-align:center;padding:0 16px}
-.how{padding-block:28px 48px;border-top:1px solid var(--line)}
-.how h2{font:400 22px/1.2 "Dela Gothic One",system-ui,sans-serif;margin:0 0 14px}
-.how ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:10px}
-.how li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
-.how li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--panel);border:1px solid var(--line);font:400 16px/1 "Dela Gothic One",system-ui,sans-serif}
-.how li p{margin:5px 0 0}
-.tips{margin:20px 0 0;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;color:var(--sub);font-size:14px;display:grid;gap:4px}
 .glow{position:fixed;inset:0;z-index:50;display:grid;place-items:center;align-content:center;gap:4px;background:var(--c);color:var(--t,#fff);cursor:pointer;user-select:none;-webkit-user-select:none;padding:env(safe-area-inset-top,0px) 16px env(safe-area-inset-bottom,0px)}
-.glow[hidden]{display:none}
 .glow::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 45%,#ffffff70,transparent 70%);animation:breathe 2.4s ease-in-out infinite;pointer-events:none}
-.glow .big{font:400 min(62vh,78vw)/1 "Dela Gothic One",system-ui,sans-serif;position:relative}
+.glow .big{font:400 min(62vh,78vw)/1 var(--dela);position:relative}
 .glow .nm{font-weight:900;font-size:clamp(24px,6vw,40px);position:relative}
-.glow .back{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);text-align:center;font-size:14px;font-weight:700;opacity:.7}
+.ovback{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);text-align:center;font-size:14px;font-weight:800;opacity:.7}
 .glow.rain{animation:rainbow 7.2s linear infinite;--t:#fff}
 .glow.rain .big{font-size:min(30vh,34vw);text-shadow:0 4px 30px #0005}
+
+/* 入力（＋−） */
+.form{padding:2px 16px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .lbl{margin:0}
+.stepper{display:flex;align-items:center;gap:6px;flex:none}
+.stepper button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);font-size:22px;font-weight:700;line-height:1}
+.stepper output{min-width:46px;text-align:center;font:400 26px/1 var(--dela);font-variant-numeric:tabular-nums}
+
+/* ワードウルフ */
+.meta{margin:0 0 10px;color:var(--sub);font-weight:800;font-size:14px}
+.wordcard{display:grid;place-items:center;align-content:center;gap:12px;width:100%;min-height:250px;padding:24px 16px;border-radius:22px;background:linear-gradient(160deg,#2c2048,#151926);border:1px solid #bf5af266;box-shadow:0 0 40px #bf5af222 inset}
+.wordcard .hint{font:400 21px/1.3 var(--dela);color:var(--sub)}
+.wordcard b{font:400 clamp(40px,13vw,76px)/1.1 var(--dela);overflow-wrap:anywhere}
+.wordcard small{color:var(--sub);font-size:13px}
+.timer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.timer span{font:400 34px/1 var(--dela);font-variant-numeric:tabular-nums}
+.timer .btn{width:auto;margin:0;min-height:46px}
+.timer.alert span{color:var(--F)}
+.answer{margin-top:12px}
+.answer .who{font:400 24px/1.25 var(--dela);margin:0 0 10px}
+.answer dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0}
+.answer dt{color:var(--sub);font-size:14px;align-self:center}
+.answer dd{margin:0;font-weight:900;font-size:19px}
+.answer p{margin:10px 0 0;color:var(--sub);font-size:14px}
+
+/* 以心伝心フリップ */
+.flipin{display:block;width:100%;min-height:120px;resize:none;border-radius:16px;background:#0f1320;border:1px solid var(--line);padding:14px 16px;font:400 28px/1.3 var(--dela)}
+.flipin::placeholder{color:#4a5068}
+.scorerow{margin-top:12px;border-bottom:0}
+.board{position:fixed;inset:0;z-index:60;background:#fbf8f1;color:#111318;cursor:pointer;user-select:none;-webkit-user-select:none;border:12px solid #111318;padding:calc(env(safe-area-inset-top,0px) + 20px) 18px calc(env(safe-area-inset-bottom,0px) + 50px)}
+.boardbox{width:100%;height:100%;display:grid;place-items:center;overflow:hidden}
+#boardText{width:100%;text-align:center;font-family:var(--dela);line-height:1.15;overflow-wrap:anywhere;white-space:pre-wrap}
+.board .ovback{color:#111318}
+
+/* ハンドベル */
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.part{min-height:108px}
+.part b{font-size:46px}
+.part.cond{--c:var(--panel2);border:1px solid var(--line);box-shadow:none}
+.part.cond b{font-size:30px}
+.bellpad{position:fixed;inset:0;z-index:55;display:grid;place-items:center;align-content:center;gap:10px;background:var(--c);color:var(--t);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overflow:hidden}
+.bellpad::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 45%,#ffffff60,transparent 70%);pointer-events:none}
+.bellpad::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#fff 0,#fffc 30%,transparent 75%);opacity:0;pointer-events:none}
+.bellpad.hit::after{animation:hit .5s ease-out}
+.bellpad.hit .bignote{animation:bump .3s ease-out}
+.bignote{font:400 min(56vh,72vw)/1 var(--dela);position:relative;pointer-events:none}
+.bignote.wide{font-size:min(36vh,40vw)}
+.taphint{position:relative;font-weight:800;opacity:.75;font-size:15px;pointer-events:none}
+.padbtn{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:2;min-height:42px;padding:0 16px;border-radius:999px;border:0;background:#000a;color:#fff;font-weight:800;font-size:14px}
+.padbtn.l{left:12px}
+.padbtn.r{right:12px}
+.sheet{position:fixed;inset:0;z-index:70;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;padding:calc(env(safe-area-inset-top,0px) + 12px) 0 calc(env(safe-area-inset-bottom,0px) + 32px)}
+.sheethead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sheethead h2{font:400 24px/1.2 var(--dela);margin:0}
+.sheethead .padbtn{position:static;background:var(--panel);border:1px solid var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}
+.legend span{padding:4px 12px;border-radius:999px;background:var(--c);color:var(--t);font-weight:900;font-size:13px}
+.legend span.dim{opacity:.25}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;margin-top:10px;background:#0f1320;border:1px solid var(--line);border-radius:12px}
+.seg button{border:0;background:none;color:var(--sub);font-weight:800;min-height:38px;border-radius:9px}
+.seg button[aria-checked=true]{background:var(--ink);color:var(--bg)}
+.score{display:grid;gap:8px;margin-top:14px}
+.line{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.barm{display:flex;gap:3px;padding:5px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.nt{flex:1 1 0;min-width:26px;height:36px;border-radius:999px;background:var(--c);color:var(--t);display:grid;place-items:center;font-weight:900;font-size:12.5px;letter-spacing:-.05em;transition:transform .08s,box-shadow .08s}
+.nt.dim{opacity:.22}
+.nt.now{opacity:1;transform:scale(1.15);box-shadow:0 0 0 3px #fff,0 0 18px var(--c)}
+
+/* 10秒ストップ */
+.stopbox{display:grid;justify-items:center;gap:4px;padding:26px 16px 22px;border-radius:24px;background:radial-gradient(90% 70% at 50% 0%,#1f2a24,var(--panel));border:1px solid var(--line);text-align:center;transition:box-shadow .3s}
+.clock{font:400 clamp(72px,24vw,128px)/1 var(--dela);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.clock small{font-size:.32em;margin-left:.08em}
+.clock.hide{color:var(--sub);animation:breathe 1.2s ease-in-out infinite}
+.diff{font-weight:900;font-size:20px;min-height:1.6em}
+.stopbtn{width:min(62vw,230px);aspect-ratio:1;margin-top:12px;border:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8dffad,var(--D) 58%,#16903a);color:#04210d;font:400 32px/1 var(--dela);box-shadow:0 10px 0 #0e6b2a,0 0 40px #30d15855;touch-action:none;user-select:none;-webkit-user-select:none}
+.stopbtn.run{background:radial-gradient(circle at 35% 30%,#ff9a92,var(--A) 58%,#b3160d);color:#fff;box-shadow:0 10px 0 #8a1209,0 0 40px #ff3b3055}
+.stopbtn:active{transform:translateY(6px);box-shadow:0 4px 0 #0006}
+.stopbox .btn{max-width:260px}
+.tries{color:var(--sub);font-size:14px;font-weight:800;margin-top:10px}
+.stopbox.win{box-shadow:0 0 0 3px var(--C),0 0 60px #ffd60a66}
+.stopbox.win .clock{color:var(--C)}
+
+/* ビンゴ */
+.bstatus{padding:12px 14px;margin-bottom:12px;border-radius:14px;background:var(--panel);border:1px solid var(--line);font-weight:900;text-align:center}
+.bstatus.reach{background:#ff9f0a26;border-color:var(--F);color:#ffd9a3}
+.bstatus.bingo{background:var(--C);border-color:var(--C);color:#1a1400}
+.bcard{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:10px;border-radius:20px;background:var(--panel);border:1px solid var(--line)}
+.bh{display:grid;place-items:center;height:40px;border-radius:10px;background:var(--c);color:var(--t,#fff);font:400 24px/1 var(--dela)}
+.bc{aspect-ratio:1;display:grid;place-items:center;padding:0;border-radius:12px;border:1px solid var(--line);background:#0f1320;font:400 clamp(20px,6.6vw,32px)/1 var(--dela);font-variant-numeric:tabular-nums}
+.bc.on{background:var(--c);color:var(--t,#fff);border-color:transparent;box-shadow:inset 0 -4px 0 #0003}
+.bc.free{font:900 13px/1 system-ui,sans-serif}
+.bc.win{box-shadow:0 0 0 3px #fff;animation:winp 1s ease-in-out infinite}
+.cardno{color:var(--sub);font-size:13px;text-align:center;margin:8px 0 0}
+.fx{position:fixed;inset:0;z-index:80;display:grid;place-items:center;align-content:center;gap:12px;padding:16px;text-align:center;color:#fff;cursor:pointer;animation:rainbow 3s linear infinite}
+.fx b{font:400 min(24vw,150px)/1 var(--dela);text-shadow:0 6px 30px #0006}
+.fx span{font-weight:900;font-size:clamp(18px,5vw,26px);text-shadow:0 2px 10px #0007}
+
+/* ビンゴ抽選（司会用） */
+.ball{--c:var(--line);width:min(66vw,250px);aspect-ratio:1;margin:4px auto 0;border-radius:50%;display:grid;place-items:center;align-content:center;gap:4px;background:radial-gradient(circle at 35% 30%,#fff,#ece7db 45%,#b9b2a2);color:#111318;box-shadow:0 0 0 10px var(--c),0 0 60px color-mix(in srgb,var(--c) 50%,transparent)}
+.ball span{font:400 30px/1 var(--dela);color:var(--c);-webkit-text-stroke:1px #0002}
+.ball b{font:400 min(28vw,112px)/1 var(--dela);font-variant-numeric:tabular-nums}
+.ball.pop{animation:pop .45s ease-out}
+.mccount{text-align:center;color:var(--sub);font-weight:800;margin:16px 0 0}
+.recent{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px;min-height:28px}
+.recent span{padding:3px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-weight:800;font-size:13px;color:var(--sub)}
+.mcgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:16px}
+.mcgrid .bh{height:34px;font-size:18px}
+.mcgrid i{font-style:normal;display:grid;place-items:center;height:30px;border-radius:8px;background:#0f1320;color:#4a5068;font-weight:900;font-size:15px;font-variant-numeric:tabular-nums}
+.mcgrid i.on{background:var(--c);color:var(--t,#fff)}
+.mcgrid i.last{box-shadow:0 0 0 3px #fff}
+
 @keyframes breathe{0%,100%{opacity:.45}50%{opacity:1}}
 @keyframes rainbow{0%,100%{background:var(--A)}17%{background:var(--F)}33%{background:var(--C)}50%{background:var(--D)}67%{background:var(--B)}83%{background:var(--E)}}
-@media(prefers-reduced-motion:reduce){.glow::after{animation:none;opacity:.7}.glow.rain{animation-duration:24s}}
-@media(max-height:620px){.cue{display:none}}
+@keyframes hit{from{opacity:1}to{opacity:0}}
+@keyframes bump{0%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes winp{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.glow::after,.bc.win,.clock.hide{animation:none}.glow.rain,.fx{animation-duration:24s}}
+@media(max-width:360px){.line{grid-template-columns:minmax(0,1fr)}}
+@media(max-height:620px){#v-pen .cue{display:none}}
 </style>
-<style>[hidden]{display:none!important}</style>
 </head>
 <body>
 
-<div class="wrap app">
-  <div class="brand"><i></i><h1>ペンライト・サバイバル</h1></div>
-  <p class="cue">卓で相談して、司会の「せーの！」で掲げよう</p>
-  <div class="modes" role="tablist" aria-label="回答の種類">
-    <button role="tab" id="m-six" data-mode="six" aria-selected="true">6択</button>
-    <button role="tab" id="m-ox" data-mode="ox" aria-selected="false">○×</button>
-    <button role="tab" id="m-light" data-mode="light" aria-selected="false">ペンライト</button>
-  </div>
-  <main class="pad" id="pad" aria-live="polite"></main>
-</div>
-
-<section class="wrap how">
-  <h2>遊び方</h2>
-  <ol>
-    <li><p>司会が問題と選択肢を読み上げます。6択はA〜F、○×問題もあります。</p></li>
-    <li><p>卓で相談します。答えは一人ひとり違っていてもOKです。</p></li>
-    <li><p>自分の答えの色をタップして、画面を光らせます。</p></li>
-    <li><p>司会の「せーの！」で、スマホを頭の上に掲げます。</p></li>
-    <li><p>不正解の人はスマホを伏せて観戦。卓の全員が伏せたら、その卓は脱落です。</p></li>
-    <li><p>ときどき敗者復活戦あり。最後に光っているスマホが一番多い卓が優勝です。</p></li>
-  </ol>
-  <div class="tips">
-    <div>画面の明るさは最大がおすすめです。</div>
-    <div>光らせた画面は、タップすると選び直せます。</div>
-    <div>乾杯や優勝発表のときは「ペンライト」で、みんなで振ってください。</div>
+<!-- ================= メニュー ================= -->
+<section class="view" id="v-menu">
+  <div class="wrap">
+    <div class="top"><span class="kicker"><i class="dot"></i>忘年会スマホゲーム</span></div>
+    <h1>どのゲームで遊ぶ？</h1>
+    <p class="cue">司会が言うゲームを押してください。</p>
+    <nav class="games" aria-label="ゲーム">
+      <a class="game" href="#wolf"><b style="--c:var(--E)">狼</b><span><strong>ワードウルフ</strong><small>卓に1人だけ、ちがうお題の人がいる。会話で見つけ出そう</small></span></a>
+      <a class="game" href="#pen"><b class="rain">光</b><span><strong>ペンライト・サバイバル</strong><small>スマホが光る回答カード。クイズの答えを掲げよう</small></span></a>
+      <a class="game" href="#flip"><b style="--c:var(--A)">心</b><span><strong>以心伝心フリップ</strong><small>相談なしで、卓の全員の答えをそろえよう</small></span></a>
+      <a class="game" href="#bell"><b style="--c:var(--F);--t:#2a1600">鈴</b><span><strong>スマホ・ハンドベル</strong><small>卓で音を分けて「ジングルベル」を演奏しよう</small></span></a>
+      <a class="game" href="#stop"><b style="--c:var(--D);--t:#04210d">10</b><span><strong>10秒ぴったりストップ</strong><small>時計が消えたら、体内時計で10秒をねらおう</small></span></a>
+      <a class="game" href="#bingo"><b style="--c:var(--B)">B</b><span><strong>スマホビンゴ</strong><small>紙のいらないビンゴカード</small></span></a>
+    </nav>
+    <div class="tips">
+      <div>画面の明るさは最大がおすすめです。</div>
+      <div>ハンドベルは、マナーモードを切って音量を上げてください。</div>
+      <div>別のゲームに移るときは、左上の「メニュー」で戻ります。</div>
+    </div>
+    <a class="mclink" href="#mc">司会用：ビンゴの抽選画面</a>
   </div>
 </section>
 
+<!-- ================= ペンライト・サバイバル ================= -->
+<section class="view" id="v-pen">
+  <div class="wrap penapp">
+    <div class="top"><a class="backlink" href="#">‹ メニュー</a></div>
+    <h1>ペンライト・サバイバル</h1>
+    <p class="cue">卓で相談して、司会の「せーの！」で掲げよう</p>
+    <div class="modes" role="tablist" aria-label="回答の種類">
+      <button role="tab" data-mode="six" aria-selected="true">6択</button>
+      <button role="tab" data-mode="ox" aria-selected="false">○×</button>
+      <button role="tab" data-mode="light" aria-selected="false">ペンライト</button>
+    </div>
+    <div class="pad" id="penPad" aria-live="polite"></div>
+  </div>
+  <div class="wrap">
+    <section class="how">
+      <h2>遊び方</h2>
+      <ol>
+        <li><p>司会が問題と選択肢を読み上げます。6択はA〜F、○×問題もあります。</p></li>
+        <li><p>卓で相談します。答えは一人ひとり違っていてもOKです。</p></li>
+        <li><p>自分の答えの色をタップして、画面を光らせます。</p></li>
+        <li><p>司会の「せーの！」で、スマホを頭の上に掲げます。</p></li>
+        <li><p>不正解の人はスマホを伏せて観戦。卓の全員が伏せたら、その卓は脱落です。</p></li>
+        <li><p>ときどき敗者復活戦あり。最後に光っているスマホが一番多い卓が優勝です。</p></li>
+      </ol>
+      <div class="tips">
+        <div>光らせた画面は、タップすると選び直せます。</div>
+        <div>乾杯や優勝発表のときは「ペンライト」で、みんなで振ってください。</div>
+      </div>
+    </section>
+  </div>
+</section>
 <div class="glow" id="glow" hidden role="button" tabindex="0" aria-label="タップで戻る">
-  <div class="big" id="big"></div>
-  <div class="nm" id="nm"></div>
-  <div class="back">タップで戻る</div>
+  <div class="big" id="glowBig"></div>
+  <div class="nm" id="glowName"></div>
+  <div class="ovback">タップで戻る</div>
 </div>
 
+<!-- ================= ワードウルフ ================= -->
+<section class="view" id="v-wolf">
+  <div class="wrap">
+    <div class="top"><a class="backlink" href="#">‹ メニュー</a></div>
+    <h1>ワードウルフ</h1>
+    <p class="cue">卓の中に1人だけ、少しちがうお題の人（少数派）がいます。</p>
+    <div id="wolfSetup">
+      <div class="panel form">
+        <div class="row"><span class="lbl">卓番号</span><div class="stepper" data-k="table"></div></div>
+        <div class="row"><span class="lbl">卓の人数<small>卓の全員が同じ数を入れる</small></span><div class="stepper" data-k="size"></div></div>
+        <div class="row"><span class="lbl">自分の番号<small>卓で時計回りに1から</small></span><div class="stepper" data-k="seat"></div></div>
+        <div class="row"><span class="lbl">お題番号<small>司会が言います</small></span><div class="stepper" data-k="round"></div></div>
+      </div>
+      <button class="btn" id="wolfGo" type="button">お題を見る</button>
+    </div>
+    <div id="wolfPlay" hidden>
+      <p class="meta" id="wolfMeta"></p>
+      <button class="wordcard" id="wolfCard" type="button">
+        <span class="hint" id="wolfHint">タップしてお題を見る</span>
+        <b id="wolfWord" hidden></b>
+        <small id="wolfSmall">ほかの人に見せないでね</small>
+      </button>
+      <div class="panel timer" id="wolfTimer"><span id="wolfTime">3:00</span><button class="btn sub" id="wolfTimerBtn" type="button">話し合いスタート</button></div>
+      <button class="btn sub" id="wolfReveal" type="button">答え合わせ</button>
+      <div class="panel answer" id="wolfAns" hidden></div>
+      <div class="two"><button class="btn sub" id="wolfBack" type="button">番号を変える</button><button class="btn" id="wolfNext" type="button">次のお題へ</button></div>
+    </div>
+    <section class="how">
+      <h2>遊び方</h2>
+      <ol>
+        <li><p>卓で、時計回りに1から順番を決めます。</p></li>
+        <li><p>卓番号・卓の人数・自分の番号・司会が言うお題番号を入れて「お題を見る」を押します。卓の人数は、卓の全員が同じ数を入れてください。</p></li>
+        <li><p>自分のお題は、ほかの人に見せないでください。卓の中で1人だけ、少しちがうお題（少数派）です。本人も、自分が少数派かどうかを知りません。</p></li>
+        <li><p>3分間、お題について話します。お題の言葉そのものは言わないでください。</p></li>
+        <li><p>「せーの！」で、少数派だと思う人を指さします。一番多く指された人が少数派なら多数派の勝ち、ちがえば少数派の勝ちです。</p></li>
+        <li><p>投票のあとで「答え合わせ」を押すと、少数派が誰だったかがわかります。</p></li>
+      </ol>
+    </section>
+  </div>
+</section>
+
+<!-- ================= 以心伝心フリップ ================= -->
+<section class="view" id="v-flip">
+  <div class="wrap">
+    <div class="top"><a class="backlink" href="#">‹ メニュー</a></div>
+    <h1>以心伝心フリップ</h1>
+    <p class="cue">相談なしで、卓の全員が同じ答えを書けたら1点。</p>
+    <label class="lbl" for="flipIn">あなたの答え</label>
+    <textarea class="flipin" id="flipIn" rows="2" maxlength="30" placeholder="ここに答えを書く" enterkeyhint="done"></textarea>
+    <button class="btn" id="flipShow" type="button">掲げる</button>
+    <div class="panel row scorerow"><span class="lbl">卓の得点<small>卓の1人が数えてください</small></span><div class="stepper" data-k="score"></div></div>
+    <section class="how">
+      <h2>遊び方</h2>
+      <ol>
+        <li><p>司会がお題を出します。</p></li>
+        <li><p>相談しないで、自分の答えを書きます。</p></li>
+        <li><p>司会の「せーの！」で「掲げる」を押し、スマホを頭の上に掲げます。</p></li>
+        <li><p>卓の全員の答えがそろったら、全員で立ち上がって1点です。</p></li>
+        <li><p>一番点数が多い卓が優勝です。</p></li>
+      </ol>
+      <div class="tips">
+        <b>お題の例</b>
+        <div>忘年会といえば？／冬の食べ物といえば？／鍋に入れたい具は？</div>
+        <div>コンビニでつい買うものは？／赤いものといえば？／年末にやりたいことは？</div>
+        <div>来年を漢字1文字で表すと？／「お疲れさまです」の次によく言う言葉は？</div>
+      </div>
+    </section>
+  </div>
+</section>
+<div class="board" id="board" hidden role="button" tabindex="0" aria-label="タップで書き直す">
+  <div class="boardbox" id="boardBox"><div id="boardText"></div></div>
+  <div class="ovback">タップで書き直す</div>
+</div>
+
+<!-- ================= スマホ・ハンドベル ================= -->
+<section class="view" id="v-bell">
+  <div class="wrap">
+    <div class="top"><a class="backlink" href="#">‹ メニュー</a></div>
+    <h1>スマホ・ハンドベル</h1>
+    <p class="cue">卓で音を分けて「ジングルベル」を演奏しよう。</p>
+    <p class="notice">マナーモードを切って、音量を最大にしてください。</p>
+    <div class="parts" id="bellParts"></div>
+    <section class="how">
+      <h2>遊び方</h2>
+      <ol>
+        <li><p>卓で、ド・レ・ミ・ファ・ソを1人1音ずつ分けます。6人目は指揮者です（5人の卓は指揮者なし）。</p></li>
+        <li><p>自分の音を押すと、画面のどこをタップしてもベルが鳴ります。</p></li>
+        <li><p>指揮者は「指揮」を押して楽譜を見ながら、鳴らす人を順番に指さします。</p></li>
+        <li><p>楽譜の「お手本を聴く」で、正しいメロディが流れます。練習は5分です。</p></li>
+        <li><p>1卓ずつ順番に発表します。一番うまかった卓（拍手で決めます）が優勝です。</p></li>
+      </ol>
+      <div class="tips">
+        <div>音が出ないときは、マナーモードと音量を確かめて、ページを開き直してください。</div>
+      </div>
+    </section>
+  </div>
+</section>
+<div class="bellpad" id="bellPad" hidden tabindex="0" aria-label="タップでベルを鳴らす">
+  <button class="padbtn l" id="bellExit" type="button">‹ 音を選び直す</button>
+  <button class="padbtn r" id="bellScoreBtn" type="button">楽譜を見る</button>
+  <div class="bignote" id="bellNote"></div>
+  <div class="taphint">画面のどこをタップしても鳴ります</div>
+</div>
+<div class="sheet" id="bellSheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="wrap">
+    <div class="sheethead"><h2 id="sheetTitle">楽譜</h2><button class="padbtn" id="sheetClose" type="button">閉じる</button></div>
+    <p class="cue" id="sheetCue"></p>
+    <div class="legend" id="legend"></div>
+    <button class="btn" id="demoBtn" type="button">▶ お手本を聴く</button>
+    <div class="seg" role="radiogroup" aria-label="はやさ">
+      <button type="button" role="radio" data-bpm="100" aria-checked="false">ゆっくり</button>
+      <button type="button" role="radio" data-bpm="138" aria-checked="true">ふつう</button>
+    </div>
+    <div class="score" id="score"></div>
+  </div>
+</div>
+
+<!-- ================= 10秒ぴったりストップ ================= -->
+<section class="view" id="v-stop">
+  <div class="wrap">
+    <div class="top"><a class="backlink" href="#">‹ メニュー</a></div>
+    <h1>10秒ぴったりストップ</h1>
+    <p class="cue">時計は3秒で見えなくなります。体内時計で10.00秒をねらおう。</p>
+    <div class="stopbox" id="stopBox">
+      <div class="clock" id="stopClock">0.00</div>
+      <div class="diff" id="stopDiff"></div>
+      <button class="stopbtn" id="stopBtn" type="button">スタート</button>
+      <button class="btn" id="stopAgain" type="button" hidden>もう一回</button>
+      <div class="tries" id="stopTries"></div>
+    </div>
+    <section class="how">
+      <h2>遊び方</h2>
+      <ol>
+        <li><p>「スタート」を押すと、時計が動き出します。</p></li>
+        <li><p>3秒たつと、時計が見えなくなります。</p></li>
+        <li><p>10秒たったと思ったら「ストップ」を押します。</p></li>
+        <li><p>結果を掲げます。卓で10.00秒に一番近い人が、卓の代表です。</p></li>
+        <li><p>代表どうしで決勝をして、一番近い人が優勝です。</p></li>
+      </ol>
+      <div class="tips">
+        <div>結果の下に、何回目の挑戦かが出ます。本番は1回勝負です。</div>
+      </div>
+      <button class="linkbtn" id="stopReset" type="button">挑戦回数をリセット</button>
+    </section>
+  </div>
+</section>
+
+<!-- ================= スマホビンゴ ================= -->
+<section class="view" id="v-bingo">
+  <div class="wrap">
+    <div class="top"><a class="backlink" href="#">‹ メニュー</a></div>
+    <h1>スマホビンゴ</h1>
+    <p class="cue">司会が読んだ数字をタップしよう。</p>
+    <div class="bstatus" id="bStatus" aria-live="polite"></div>
+    <div class="bcard" id="bCard"></div>
+    <p class="cardno" id="bNo"></p>
+    <section class="how">
+      <h2>遊び方</h2>
+      <ol>
+        <li><p>司会が数字を読み上げます。</p></li>
+        <li><p>自分のカードにその数字があれば、タップして印をつけます。まちがえたら、もう一度タップで消せます。</p></li>
+        <li><p>あと1つでそろう「リーチ」になったら、立ち上がります。</p></li>
+        <li><p>縦・横・斜めのどれか1列がそろったら「ビンゴ！」と言って手をあげ、画面を司会に見せます。</p></li>
+        <li><p>景品は、ビンゴになった順にもらえます。</p></li>
+      </ol>
+      <div class="tips">
+        <div>カードはこのスマホに保存されるので、ページを閉じても消えません。</div>
+        <div>新しいゲームを始めるときだけ、下の「新しいカードにする」を押してください。</div>
+      </div>
+      <button class="linkbtn" id="bNew" type="button">新しいカードにする</button>
+    </section>
+  </div>
+</section>
+<div class="fx" id="bingoFx" hidden role="button" tabindex="0" aria-label="タップで閉じる">
+  <b>BINGO!</b>
+  <span>手をあげて、この画面を司会に見せてね</span>
+  <div class="ovback">タップで閉じる</div>
+</div>
+
+<!-- ================= ビンゴ抽選（司会用） ================= -->
+<section class="view" id="v-mc">
+  <div class="wrap">
+    <div class="top"><a class="backlink" href="#">‹ メニュー</a><a class="backlink" href="#bingo">ビンゴカード</a></div>
+    <h1>ビンゴ抽選（司会用）</h1>
+    <p class="cue">「抽選する」を押して、出た数字を読み上げてください。</p>
+    <div class="ball" id="mcBall"><span id="mcLetter">&nbsp;</span><b id="mcNum">–</b></div>
+    <p class="mccount" id="mcCount"></p>
+    <div class="recent" id="mcRecent"></div>
+    <button class="btn" id="mcDraw" type="button">抽選する</button>
+    <div class="mcgrid" id="mcGrid"></div>
+    <div class="two"><button class="btn sub" id="mcUndo" type="button">1つ戻す</button><button class="btn sub" id="mcReset" type="button">リセット</button></div>
+    <section class="how">
+      <h2>使い方</h2>
+      <ol>
+        <li><p>「抽選する」を押すと、まだ出ていない数字から1つ決まります。マイクで読み上げてください。</p></li>
+        <li><p>出た数字は下の表で光ります。ビンゴの人の画面と見比べてください。</p></li>
+        <li><p>押しまちがえたら「1つ戻す」、新しいゲームは「リセット」です。</p></li>
+      </ol>
+      <div class="tips"><div>記録はこのスマホに保存されるので、ページを閉じても消えません。</div></div>
+    </section>
+  </div>
+</section>
+
 <script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("bnk-" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem("bnk-" + k, JSON.stringify(v)); } catch (e) {} }
+};
+const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
+const rand = n => { try { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; } catch (e) { return Math.floor(Math.random() * n); } };
+const replay = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+
+/* ---------- 画面を消さない ---------- */
+let lock = null, cur = null;
+async function keepAwake() {
+  try { if (!lock && navigator.wakeLock && document.visibilityState === "visible") { lock = await navigator.wakeLock.request("screen"); lock.addEventListener("release", () => { lock = null; }); } } catch (e) { lock = null; }
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && cur && cur !== "menu") keepAwake(); });
+
+/* ---------- 音（ファイルを使わずに合成） ---------- */
+const Snd = (() => {
+  let ctx = null, out = null, silent = null;
+  function silentURL() {
+    const n = 800, b = new ArrayBuffer(44 + n * 2), v = new DataView(b);
+    const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+    w(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); w(8, "WAVE"); w(12, "fmt "); v.setUint32(16, 16, true);
+    v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 16000, true);
+    v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, "data"); v.setUint32(40, n * 2, true);
+    return URL.createObjectURL(new Blob([b], {type: "audio/wav"}));
+  }
+  function init() {
+    try {
+      if (!ctx) {
+        // iPhone：マナーモードでも鳴るように
+        if (navigator.audioSession) { try { navigator.audioSession.type = "playback"; } catch (e) {} }
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        ctx = new AC();
+        const comp = ctx.createDynamicsCompressor();
+        comp.threshold.value = -12; comp.knee.value = 8; comp.ratio.value = 4; comp.attack.value = 0.003; comp.release.value = 0.25;
+        out = ctx.createGain(); out.gain.value = 1;
+        out.connect(comp); comp.connect(ctx.destination);
+      }
+      if (ctx.state !== "running" && ctx.resume) { const p = ctx.resume(); if (p && p.catch) p.catch(() => {}); }
+      if (!navigator.audioSession) { // 古いiPhone向け：無音を流しておくとマナーモードでも鳴る
+        if (!silent) { silent = new Audio(silentURL()); silent.loop = true; silent.setAttribute("playsinline", ""); }
+        if (silent.paused) { const p = silent.play(); if (p && p.catch) p.catch(() => {}); }
+      }
+    } catch (e) {}
+    return ctx;
+  }
+  function quiet() { try { if (silent && !silent.paused) silent.pause(); } catch (e) {} }
+  function bell(f, t, dest) {
+    const c = t ? ctx : init();
+    if (!c) return;
+    t = t || c.currentTime;
+    for (const [r, g, d] of [[1, .5, 1.9], [2, .2, 1.2], [3, .09, .6], [4.2, .06, .4], [5.4, .035, .25]]) {
+      const o = c.createOscillator(), v = c.createGain();
+      o.type = "sine"; o.frequency.value = f * r;
+      v.gain.setValueAtTime(0.0001, t);
+      v.gain.exponentialRampToValueAtTime(g, t + 0.005);
+      v.gain.exponentialRampToValueAtTime(0.0001, t + d);
+      o.connect(v); v.connect(dest || out);
+      o.start(t); o.stop(t + d + 0.05);
+    }
+  }
+  function beep(f, dur, vol = 0.12, type = "square", when = 0) {
+    const c = init();
+    if (!c) return;
+    const t = c.currentTime + when, o = c.createOscillator(), v = c.createGain();
+    o.type = type; o.frequency.value = f;
+    v.gain.setValueAtTime(0.0001, t);
+    v.gain.exponentialRampToValueAtTime(vol, t + 0.005);
+    v.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(v); v.connect(out); o.start(t); o.stop(t + dur + 0.02);
+  }
+  function fanfare() {
+    const c = init();
+    if (!c) return;
+    [1046.5, 1318.5, 1568, 2093].forEach((f, i) => bell(f, c.currentTime + 0.02 + i * 0.09));
+  }
+  return { init, quiet, bell, beep, fanfare, get ctx() { return ctx; }, get out() { return out; } };
+})();
+
+/* ---------- ＋−で数を入れる部品 ---------- */
+const steppers = {};
+function bindStepper(key, obj, min, max, onChange) {
+  const el = document.querySelector(`.stepper[data-k="${key}"]`);
+  el.innerHTML = `<button type="button" data-d="-1" aria-label="1つ減らす">−</button><output aria-live="polite"></output><button type="button" data-d="1" aria-label="1つ増やす">＋</button>`;
+  const o = el.querySelector("output");
+  const paint = () => { obj[key] = clamp(obj[key] | 0, min(), max()); o.textContent = obj[key]; };
+  el.addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    obj[key] = clamp((obj[key] | 0) + +b.dataset.d, min(), max());
+    paint();
+    if (onChange) onChange();
+  });
+  paint();
+  steppers[key] = paint;
+}
+
+/* ---------- 画面の切り替え ---------- */
+const TITLES = { menu: "忘年会スマホゲーム", pen: "ペンライト・サバイバル", wolf: "ワードウルフ", flip: "以心伝心フリップ", bell: "スマホ・ハンドベル", stop: "10秒ぴったりストップ", bingo: "スマホビンゴ", mc: "ビンゴ抽選（司会用）" };
+const onEnter = {}, onLeave = {};
+function route() {
+  let k = location.hash.replace(/^#\/?/, "") || "menu";
+  if (!TITLES[k]) k = "menu";
+  if (cur && cur !== k && onLeave[cur]) onLeave[cur]();
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + k));
+  cur = k;
+  window.scrollTo(0, 0);
+  document.title = TITLES[k];
+  if (onEnter[k]) onEnter[k]();
+  if (k === "menu") Snd.quiet(); else keepAwake();
+}
+window.addEventListener("hashchange", route);
+
+/* ================= ペンライト・サバイバル ================= */
 {
   const SIX = [
     {k: "A", n: "赤", c: "--A"}, {k: "B", n: "青", c: "--B"}, {k: "C", n: "黄", c: "--C", t: "#1a1400"},
     {k: "D", n: "緑", c: "--D", t: "#04210d"}, {k: "E", n: "紫", c: "--E"}, {k: "F", n: "オレンジ", c: "--F", t: "#2a1600"}
   ];
   const OX = [{k: "○", n: "マル（赤）", c: "--A"}, {k: "×", n: "バツ（青）", c: "--B"}];
-  const pad = document.getElementById("pad");
-  const glow = document.getElementById("glow");
-  const big = document.getElementById("big");
-  const nm = document.getElementById("nm");
-  const tabs = [...document.querySelectorAll(".modes button")];
+  const pad = $("penPad"), glow = $("glow"), big = $("glowBig"), nm = $("glowName");
+  const tabs = [...document.querySelectorAll("#v-pen .modes button")];
   let mode = "six";
-  let lock = null;
-
+  try { const s = localStorage.getItem("penlight-mode"); if (["six", "ox", "light"].includes(s)) mode = s; } catch (e) {}
   const tileHTML = (o, i) =>
     `<button class="tile" data-i="${i}" style="--c:var(${o.c});${o.t ? "--t:" + o.t : ""}" aria-label="${o.k} ${o.n}を光らせる"><b>${o.k}</b><span>${o.n}</span></button>`;
-
   function render() {
     pad.className = "pad " + mode;
     tabs.forEach(b => b.setAttribute("aria-selected", String(b.dataset.mode === mode)));
-    if (mode === "light") {
-      pad.innerHTML = `<button class="tile rain" data-i="rain" aria-label="ペンライトを点ける"><b>ペンライトを<br>点ける</b><span>乾杯や優勝発表のときに、みんなで振ろう</span></button>`;
-    } else {
-      pad.innerHTML = (mode === "six" ? SIX : OX).map(tileHTML).join("");
-    }
+    pad.innerHTML = mode === "light"
+      ? `<button class="tile rain" data-i="rain" aria-label="ペンライトを点ける"><b>ペンライトを<br>点ける</b><span>乾杯や優勝発表のときに、みんなで振ろう</span></button>`
+      : (mode === "six" ? SIX : OX).map(tileHTML).join("");
   }
-
-  async function keepAwake() {
-    try { if (!lock && navigator.wakeLock) { lock = await navigator.wakeLock.request("screen"); lock.addEventListener("release", () => { lock = null; }); } } catch (e) { lock = null; }
-  }
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && !glow.hidden) keepAwake(); });
-
   function show(o) {
     glow.classList.toggle("rain", !o);
     if (o) {
       glow.style.setProperty("--c", `var(${o.c})`);
       glow.style.setProperty("--t", o.t || "#fff");
-      big.textContent = o.k;
-      nm.textContent = o.n;
+      big.textContent = o.k; nm.textContent = o.n;
     } else {
-      glow.style.removeProperty("--c");
-      glow.style.removeProperty("--t");
-      big.textContent = "♪";
-      nm.textContent = "";
+      glow.style.removeProperty("--c"); glow.style.removeProperty("--t");
+      big.textContent = "♪"; nm.textContent = "";
     }
     glow.hidden = false;
     glow.focus({preventScroll: true});
-    try { navigator.vibrate && navigator.vibrate(25); } catch (e) {}
-    keepAwake();
+    buzz(25); keepAwake();
     try { const r = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); if (r && r.catch) r.catch(() => {}); } catch (e) {}
   }
-
   function hide() {
     glow.hidden = true;
     try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {}); } catch (e) {}
   }
-
   pad.addEventListener("click", e => {
     const b = e.target.closest(".tile");
     if (!b) return;
-    const i = b.dataset.i;
-    show(i === "rain" ? null : (mode === "six" ? SIX : OX)[+i]);
+    show(b.dataset.i === "rain" ? null : (mode === "six" ? SIX : OX)[+b.dataset.i]);
   });
   glow.addEventListener("click", hide);
-  glow.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " " || e.key === "Escape") { e.preventDefault(); hide(); } });
+  glow.addEventListener("keydown", e => { if (["Enter", " ", "Escape"].includes(e.key)) { e.preventDefault(); hide(); } });
   tabs.forEach(b => b.addEventListener("click", () => {
     mode = b.dataset.mode;
     try { localStorage.setItem("penlight-mode", mode); } catch (e) {}
     render();
   }));
-
-  function start(data) {
-    let saved = null;
-    try { saved = localStorage.getItem("penlight-mode"); } catch (e) {}
-    mode = (data && data.mode) || (["six", "ox", "light"].includes(saved) ? saved : "six");
-    render();
-  }
-  start({});
+  render();
+  onLeave.pen = hide;
 }
-</script>
 
+/* ================= ワードウルフ ================= */
+{
+  const PAIRS = [
+    ["うどん", "そば"], ["温泉", "サウナ"], ["犬", "猫"], ["カレー", "シチュー"], ["コンビニ", "スーパー"],
+    ["ビール", "ハイボール"], ["焼肉", "すき焼き"], ["新幹線", "飛行機"], ["コーヒー", "紅茶"], ["雪だるま", "かまくら"],
+    ["おでん", "鍋"], ["遊園地", "水族館"], ["年賀状", "クリスマスカード"], ["忘年会", "新年会"], ["夏休み", "冬休み"]
+  ];
+  const W = Object.assign({table: 1, size: 6, seat: 1, round: 1}, store.get("wolf", {}));
+  const save = () => store.set("wolf", W);
+  bindStepper("table", W, () => 1, () => 14, save);
+  bindStepper("size", W, () => 3, () => 6, () => { steppers.seat(); save(); });
+  bindStepper("seat", W, () => 1, () => W.size, save);
+  bindStepper("round", W, () => 1, () => PAIRS.length, save);
+
+  // サーバーがなくても、卓番号とお題番号が同じなら全員のスマホで同じ結果になる
+  function rng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function deal() {
+    const r = rng(W.table * 7919 + W.round * 104729 + W.size * 131 + 20261209);
+    r(); r();
+    const wolf = 1 + Math.floor(r() * W.size);
+    const swap = r() < 0.5;
+    const [a, b] = PAIRS[W.round - 1];
+    const major = swap ? b : a, minor = swap ? a : b;
+    return { wolf, major, minor, mine: W.seat === wolf ? minor : major };
+  }
+
+  let d = null, shown = false, tId = 0, tEnd = 0;
+  const TALK = 180;
+  const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  function resetTimer() {
+    clearInterval(tId); tId = 0;
+    $("wolfTime").textContent = fmt(TALK);
+    $("wolfTimer").classList.remove("alert");
+    $("wolfTimerBtn").textContent = "話し合いスタート";
+  }
+  function tick() {
+    const s = Math.max(0, Math.ceil((tEnd - Date.now()) / 1000));
+    $("wolfTime").textContent = fmt(s);
+    $("wolfTimer").classList.toggle("alert", s <= 10);
+    if (s === 0) {
+      clearInterval(tId); tId = 0;
+      $("wolfTime").textContent = "投票！";
+      $("wolfTimerBtn").textContent = "もう一度";
+      [0, .35, .7].forEach(w => Snd.beep(880, .25, .14, "square", w));
+      buzz([200, 100, 200]);
+    }
+  }
+  function paint() {
+    $("wolfMeta").textContent = `${W.table}卓 ・ ${W.seat}番 ・ お題${W.round}`;
+    $("wolfWord").textContent = shown ? d.mine : "";
+    $("wolfWord").hidden = !shown;
+    $("wolfHint").hidden = shown;
+    $("wolfSmall").textContent = shown ? "もう一度タップでかくす" : "ほかの人に見せないでね";
+  }
+  function deal2() {
+    d = deal(); shown = false;
+    $("wolfAns").hidden = true;
+    resetTimer(); paint();
+  }
+  $("wolfGo").addEventListener("click", () => {
+    save(); deal2();
+    $("wolfSetup").hidden = true; $("wolfPlay").hidden = false;
+    window.scrollTo(0, 0);
+  });
+  $("wolfCard").addEventListener("click", () => { shown = !shown; paint(); });
+  $("wolfTimerBtn").addEventListener("click", () => {
+    if (tId) { resetTimer(); return; }
+    Snd.init();
+    resetTimer();
+    tEnd = Date.now() + TALK * 1000;
+    tId = setInterval(tick, 250);
+    $("wolfTimerBtn").textContent = "やめる";
+  });
+  $("wolfReveal").addEventListener("click", () => {
+    if (!confirm("投票が終わってから押してください。\n答えを見ますか？")) return;
+    const a = $("wolfAns");
+    a.innerHTML = "";
+    const who = document.createElement("p");
+    who.className = "who";
+    who.textContent = `少数派は ${d.wolf}番の人`;
+    const dl = document.createElement("dl");
+    [["多数派のお題", d.major], ["少数派のお題", d.minor]].forEach(([k, v]) => {
+      const dt = document.createElement("dt"); dt.textContent = k;
+      const dd = document.createElement("dd"); dd.textContent = v;
+      dl.append(dt, dd);
+    });
+    const p = document.createElement("p");
+    p.textContent = W.seat === d.wolf ? "あなたは少数派でした。" : "あなたは多数派でした。";
+    a.append(who, dl, p);
+    a.hidden = false;
+    a.scrollIntoView({block: "nearest", behavior: "smooth"});
+  });
+  $("wolfNext").addEventListener("click", () => {
+    W.round = W.round % PAIRS.length + 1;
+    save(); steppers.round(); deal2();
+    window.scrollTo(0, 0);
+  });
+  $("wolfBack").addEventListener("click", () => {
+    resetTimer();
+    $("wolfPlay").hidden = true; $("wolfSetup").hidden = false;
+  });
+  onLeave.wolf = resetTimer;
+}
+
+/* ================= 以心伝心フリップ ================= */
+{
+  const F = { score: store.get("flipScore", 0) };
+  bindStepper("score", F, () => 0, () => 99, () => store.set("flipScore", F.score));
+  const inp = $("flipIn"), board = $("board"), box = $("boardBox"), txt = $("boardText");
+  inp.value = store.get("flipText", "");
+  inp.addEventListener("input", () => store.set("flipText", inp.value));
+  function fit() {
+    let lo = 16, hi = 520;
+    while (hi - lo > 2) {
+      const m = (lo + hi) / 2;
+      txt.style.fontSize = m + "px";
+      if (txt.scrollWidth <= box.clientWidth && txt.scrollHeight <= box.clientHeight) lo = m; else hi = m;
+    }
+    txt.style.fontSize = lo + "px";
+  }
+  function show() {
+    const s = inp.value.trim();
+    if (!s) { inp.focus(); return; }
+    inp.blur();
+    txt.textContent = s;
+    board.hidden = false;
+    fit();
+    setTimeout(fit, 350); // 文字の形が読み込まれたあとにもう一度
+    board.focus({preventScroll: true});
+    buzz(25); keepAwake();
+  }
+  const hide = () => { board.hidden = true; };
+  $("flipShow").addEventListener("click", show);
+  inp.addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); show(); } });
+  board.addEventListener("click", hide);
+  board.addEventListener("keydown", e => { if (["Enter", " ", "Escape"].includes(e.key)) { e.preventDefault(); hide(); } });
+  window.addEventListener("resize", () => { if (!board.hidden) fit(); });
+  try { document.fonts.addEventListener("loadingdone", () => { if (!board.hidden) fit(); }); } catch (e) {}
+  onLeave.flip = hide;
+}
+
+/* ================= スマホ・ハンドベル ================= */
+{
+  const NOTES = {
+    "ド": {f: 523.25, c: "var(--A)", t: "#fff"},
+    "レ": {f: 587.33, c: "var(--F)", t: "#2a1600"},
+    "ミ": {f: 659.25, c: "var(--C)", t: "#1a1400"},
+    "ファ": {f: 698.46, c: "var(--D)", t: "#04210d"},
+    "ソ": {f: 783.99, c: "var(--B)", t: "#fff"}
+  };
+  // ジングルベル（サビ）。数字は長さ（1 = 8分音符）
+  const P1 = [[["ミ", 2], ["ミ", 2], ["ミ", 4]], [["ミ", 2], ["ミ", 2], ["ミ", 4]], [["ミ", 2], ["ソ", 2], ["ド", 3], ["レ", 1]], [["ミ", 8]]];
+  const SONG = [
+    ...P1,
+    [["ファ", 2], ["ファ", 2], ["ファ", 3], ["ファ", 1]], [["ファ", 2], ["ミ", 2], ["ミ", 2], ["ミ", 1], ["ミ", 1]],
+    [["ミ", 2], ["レ", 2], ["レ", 2], ["ミ", 2]], [["レ", 4], ["ソ", 4]],
+    ...P1,
+    [["ファ", 2], ["ファ", 2], ["ファ", 3], ["ファ", 1]], [["ファ", 2], ["ミ", 2], ["ミ", 2], ["ミ", 1], ["ミ", 1]],
+    [["ソ", 2], ["ソ", 2], ["ファ", 2], ["レ", 2]], [["ド", 8]]
+  ];
+  const FLAT = [];
+  SONG.forEach(bar => bar.forEach(([n, d]) => FLAT.push({n, d})));
+  const count = {};
+  FLAT.forEach(x => { count[x.n] = (count[x.n] || 0) + 1; });
+
+  const pad = $("bellPad"), sheet = $("bellSheet");
+  let part = null, bpm = store.get("bellBpm", 138), demo = null, focus = null;
+
+  $("bellParts").innerHTML = Object.keys(NOTES).map(n =>
+    `<button class="tile part" type="button" data-n="${n}" style="--c:${NOTES[n].c};--t:${NOTES[n].t}"><b>${n}</b><span>出番 ${count[n]}回</span></button>`
+  ).join("") + `<button class="tile part cond" type="button" data-n=""><b>指揮</b><span>楽譜とお手本</span></button>`;
+
+  $("bellParts").addEventListener("click", e => {
+    const b = e.target.closest(".part");
+    if (!b) return;
+    Snd.init();
+    if (!b.dataset.n) { openSheet(null); return; }
+    part = b.dataset.n;
+    pad.style.setProperty("--c", NOTES[part].c);
+    pad.style.setProperty("--t", NOTES[part].t);
+    $("bellNote").textContent = part;
+    $("bellNote").classList.toggle("wide", part.length > 1);
+    pad.hidden = false;
+    pad.focus({preventScroll: true});
+    keepAwake();
+    Snd.bell(NOTES[part].f);
+    replay(pad, "hit");
+  });
+  function ring() {
+    if (!part) return;
+    Snd.bell(NOTES[part].f);
+    replay(pad, "hit");
+    buzz(12);
+  }
+  pad.addEventListener("pointerdown", e => {
+    if (e.target.closest("button")) return;
+    e.preventDefault();
+    ring();
+  });
+  pad.addEventListener("keydown", e => { if ((e.key === " " || e.key === "Enter") && e.target === pad) { e.preventDefault(); if (!e.repeat) ring(); } });
+  $("bellExit").addEventListener("click", () => { pad.hidden = true; part = null; });
+  $("bellScoreBtn").addEventListener("click", () => openSheet(part));
+
+  function renderScore() {
+    let h = "", i = 0;
+    for (let b = 0; b < SONG.length; b += 2) {
+      h += `<div class="line">`;
+      SONG.slice(b, b + 2).forEach(bar => {
+        h += `<div class="barm">`;
+        bar.forEach(([n, d]) => {
+          h += `<span class="nt${focus && n !== focus ? " dim" : ""}" style="--c:${NOTES[n].c};--t:${NOTES[n].t};flex-grow:${d}">${n}</span>`;
+          i++;
+        });
+        h += `</div>`;
+      });
+      h += `</div>`;
+    }
+    $("score").innerHTML = h;
+    $("legend").innerHTML = Object.keys(NOTES).map(n =>
+      `<span class="${focus && n !== focus ? "dim" : ""}" style="--c:${NOTES[n].c};--t:${NOTES[n].t}">${n}</span>`).join("");
+  }
+  function paintSeg() {
+    document.querySelectorAll("#bellSheet .seg button").forEach(b => b.setAttribute("aria-checked", String(+b.dataset.bpm === bpm)));
+  }
+  function openSheet(f) {
+    focus = f;
+    $("sheetTitle").textContent = f ? `楽譜（${f}）` : "楽譜（指揮者用）";
+    $("sheetCue").textContent = f ? `あなたの「${f}」の出番が明るく表示されています。左上から右へ、上から下へ読みます。` : "左上から右へ、上から下へ読みます。鳴らす人を順番に指さしてください。";
+    renderScore(); paintSeg();
+    sheet.hidden = false;
+    sheet.scrollTop = 0;
+  }
+  function closeSheet() { stopDemo(); sheet.hidden = true; if (!pad.hidden) pad.focus({preventScroll: true}); }
+  $("sheetClose").addEventListener("click", closeSheet);
+  document.querySelectorAll("#bellSheet .seg button").forEach(b => b.addEventListener("click", () => {
+    bpm = +b.dataset.bpm; store.set("bellBpm", bpm); paintSeg();
+    if (demo) playDemo();
+  }));
+
+  function stopDemo() {
+    if (!demo) return;
+    try { demo.g.disconnect(); } catch (e) {}
+    clearInterval(demo.iv);
+    demo = null;
+    $("demoBtn").textContent = "▶ お手本を聴く";
+    document.querySelectorAll("#score .nt.now").forEach(e => e.classList.remove("now"));
+  }
+  function playDemo() {
+    stopDemo();
+    const c = Snd.init();
+    if (!c) return;
+    const g = c.createGain();
+    g.connect(Snd.out);
+    const e8 = 60 / bpm / 2;
+    let t = c.currentTime + 0.3;
+    const times = [];
+    FLAT.forEach(x => { Snd.bell(NOTES[x.n].f, t, g); times.push(t); t += x.d * e8; });
+    const spans = [...document.querySelectorAll("#score .nt")];
+    demo = { g, times, end: t + 0.5, iv: 0, k: -1 };
+    $("demoBtn").textContent = "■ 止める";
+    const step = () => {
+      if (!demo) return;
+      const now = c.currentTime;
+      let k = demo.k;
+      while (k + 1 < times.length && times[k + 1] <= now) k++;
+      if (k !== demo.k) {
+        if (demo.k >= 0) spans[demo.k].classList.remove("now");
+        if (k >= 0) { spans[k].classList.add("now"); spans[k].scrollIntoView({block: "nearest"}); }
+        demo.k = k;
+      }
+      if (now > demo.end) stopDemo();
+    };
+    demo.iv = setInterval(step, 30);
+  }
+  $("demoBtn").addEventListener("click", () => { if (demo) stopDemo(); else playDemo(); });
+  onLeave.bell = () => { stopDemo(); sheet.hidden = true; pad.hidden = true; part = null; Snd.quiet(); };
+}
+
+/* ================= 10秒ぴったりストップ ================= */
+{
+  const box = $("stopBox"), clock = $("stopClock"), diff = $("stopDiff"), btn = $("stopBtn"), again = $("stopAgain");
+  let state = "idle", t0 = 0, iv = 0, tries = store.get("stopTries", 0) | 0;
+  const paintTries = () => { $("stopTries").textContent = state === "done" ? `${tries}回目の結果` : `これから ${tries + 1}回目`; };
+  const setClock = s => { clock.innerHTML = ""; clock.append(s); const u = document.createElement("small"); u.textContent = "秒"; clock.append(u); };
+  function idle() {
+    clearInterval(iv);
+    state = "idle";
+    setClock("0.00");
+    clock.classList.remove("hide");
+    diff.textContent = "";
+    box.classList.remove("win");
+    btn.hidden = false; btn.textContent = "スタート"; btn.classList.remove("run");
+    again.hidden = true;
+    paintTries();
+  }
+  function loop() {
+    const el = (performance.now() - t0) / 1000;
+    if (el < 3) setClock(el.toFixed(2));
+    else if (!clock.classList.contains("hide")) { clock.classList.add("hide"); setClock("?.??"); }
+  }
+  function comment(a) {
+    if (a === 0) return "ぴったり！！";
+    if (a <= 0.05) return "神業！";
+    if (a <= 0.2) return "すごい！";
+    if (a <= 0.5) return "おしい！";
+    if (a <= 1) return "まずまず";
+    return "体内時計が迷子…";
+  }
+  function press() {
+    if (state === "idle") {
+      Snd.init();
+      state = "run"; t0 = performance.now();
+      btn.textContent = "ストップ"; btn.classList.add("run");
+      Snd.beep(660, .08, .1); buzz(20);
+      loop();
+      iv = setInterval(loop, 30);
+    } else if (state === "run") {
+      const el = (performance.now() - t0) / 1000;
+      clearInterval(iv);
+      state = "done";
+      tries++; store.set("stopTries", tries);
+      const v = Math.floor(el * 100) / 100, dv = Math.round((v - 10) * 100) / 100, a = Math.abs(dv);
+      clock.classList.remove("hide");
+      setClock(v.toFixed(2));
+      diff.textContent = `${dv === 0 ? "±" : dv > 0 ? "+" : "−"}${a.toFixed(2)}秒　${comment(a)}`;
+      box.classList.toggle("win", a <= 0.05);
+      btn.hidden = true; again.hidden = false;
+      paintTries();
+      if (a <= 0.05) { Snd.fanfare(); buzz([60, 60, 60, 60, 200]); } else { Snd.beep(440, .18, .1, "triangle"); buzz(60); }
+    }
+  }
+  btn.addEventListener("pointerdown", e => { e.preventDefault(); press(); });
+  btn.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); if (!e.repeat) press(); } });
+  again.addEventListener("click", idle);
+  $("stopReset").addEventListener("click", () => {
+    if (!confirm("挑戦回数を0に戻しますか？\n（司会の指示があったときだけ）")) return;
+    tries = 0; store.set("stopTries", 0); idle();
+  });
+  idle();
+  onLeave.stop = () => { if (state === "run") idle(); };
+}
+
+/* ================= スマホビンゴ ================= */
+const BL = [["B", "var(--A)", "#fff"], ["I", "var(--F)", "#2a1600"], ["N", "var(--C)", "#1a1400"], ["G", "var(--D)", "#04210d"], ["O", "var(--B)", "#fff"]];
+const headHTML = () => BL.map(([L, c, t]) => `<div class="bh" style="--c:${c};--t:${t}">${L}</div>`).join("");
+{
+  const LINES = [];
+  for (let r = 0; r < 5; r++) LINES.push([0, 1, 2, 3, 4].map(c => r * 5 + c));
+  for (let c = 0; c < 5; c++) LINES.push([0, 1, 2, 3, 4].map(r => r * 5 + c));
+  LINES.push([0, 6, 12, 18, 24], [4, 8, 12, 16, 20]);
+  function newCard() {
+    const cols = [];
+    for (let c = 0; c < 5; c++) {
+      const pool = Array.from({length: 15}, (_, i) => c * 15 + i + 1);
+      for (let i = pool.length - 1; i > 0; i--) { const j = rand(i + 1); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+      cols.push(pool.slice(0, 5));
+    }
+    const nums = [];
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) nums.push(cols[c][r]);
+    nums[12] = 0;
+    return { id: String(1000 + rand(9000)), nums, marked: nums.map((_, i) => i === 12) };
+  }
+  let card = store.get("bingoCard", null);
+  if (!card || !Array.isArray(card.nums) || card.nums.length !== 25 || !Array.isArray(card.marked) || card.marked.length !== 25) {
+    card = newCard(); store.set("bingoCard", card);
+  }
+  const el = $("bCard"), fx = $("bingoFx");
+  let cells = [], lastBingo = 0;
+  function build() {
+    let h = headHTML();
+    card.nums.forEach((n, i) => {
+      const [, c, t] = BL[i % 5];
+      h += i === 12
+        ? `<button class="bc free on" type="button" data-i="12" style="--c:${c};--t:${t}" aria-pressed="true" disabled>FREE</button>`
+        : `<button class="bc" type="button" data-i="${i}" style="--c:${c};--t:${t}" aria-pressed="false">${n}</button>`;
+    });
+    el.innerHTML = h;
+    cells = [...el.querySelectorAll(".bc")];
+    $("bNo").textContent = `カード No.${card.id}`;
+  }
+  function paint(fromTap) {
+    const m = card.marked;
+    let bingo = 0, reach = 0, need = 4;
+    const win = new Set();
+    LINES.forEach(L => {
+      const k = L.filter(i => m[i]).length;
+      if (k === 5) { bingo++; L.forEach(i => win.add(i)); }
+      else if (k === 4) reach++;
+      else need = Math.min(need, 4 - k);
+    });
+    cells.forEach((c, i) => {
+      c.classList.toggle("on", !!m[i]);
+      c.classList.toggle("win", win.has(i));
+      c.setAttribute("aria-pressed", String(!!m[i]));
+    });
+    const st = $("bStatus");
+    st.className = "bstatus" + (bingo ? " bingo" : reach ? " reach" : "");
+    st.textContent = bingo ? `BINGO！（${bingo}列）手をあげて、画面を司会に見せてね`
+      : reach ? `リーチ！（${reach}列）立ち上がってね`
+      : `リーチまで あと${need}マス`;
+    if (fromTap && bingo > lastBingo) { fx.hidden = false; fx.focus({preventScroll: true}); Snd.fanfare(); buzz([100, 60, 100, 60, 300]); }
+    else if (fromTap && reach && !bingo) buzz(40);
+    lastBingo = bingo;
+  }
+  el.addEventListener("click", e => {
+    const b = e.target.closest(".bc");
+    if (!b || b.dataset.i === "12") return;
+    const i = +b.dataset.i;
+    card.marked[i] = !card.marked[i];
+    store.set("bingoCard", card);
+    paint(true);
+  });
+  const hideFx = () => { fx.hidden = true; };
+  fx.addEventListener("click", hideFx);
+  fx.addEventListener("keydown", e => { if (["Enter", " ", "Escape"].includes(e.key)) { e.preventDefault(); hideFx(); } });
+  $("bNew").addEventListener("click", () => {
+    if (!confirm("いまのカードを消して、新しいカードにしますか？\n（新しいゲームを始めるときだけ）")) return;
+    card = newCard(); store.set("bingoCard", card);
+    build(); lastBingo = 0; paint(false);
+    window.scrollTo(0, 0);
+  });
+  build(); paint(false);
+  onLeave.bingo = hideFx;
+}
+
+/* ================= ビンゴ抽選（司会用） ================= */
+{
+  let drawn = store.get("bingoMC", []);
+  if (!Array.isArray(drawn)) drawn = [];
+  let rolling = false;
+  const ball = $("mcBall"), grid = $("mcGrid");
+  const colOf = n => BL[Math.floor((n - 1) / 15)];
+  let h = headHTML();
+  for (let r = 0; r < 15; r++) for (let c = 0; c < 5; c++) {
+    const n = c * 15 + r + 1;
+    h += `<i data-n="${n}" style="--c:${BL[c][1]};--t:${BL[c][2]}">${n}</i>`;
+  }
+  grid.innerHTML = h;
+  const cellsByN = {};
+  grid.querySelectorAll("i").forEach(i => { cellsByN[i.dataset.n] = i; });
+  function showBall(n) {
+    if (!n) { ball.style.removeProperty("--c"); $("mcLetter").innerHTML = "&nbsp;"; $("mcNum").textContent = "–"; return; }
+    const [L, c] = colOf(n);
+    ball.style.setProperty("--c", c);
+    $("mcLetter").textContent = L;
+    $("mcNum").textContent = n;
+  }
+  function paint() {
+    const last = drawn[drawn.length - 1];
+    Object.values(cellsByN).forEach(i => { i.classList.remove("on", "last"); });
+    drawn.forEach(n => cellsByN[n] && cellsByN[n].classList.add("on"));
+    if (last && cellsByN[last]) cellsByN[last].classList.add("last");
+    showBall(last);
+    $("mcCount").textContent = drawn.length ? `${drawn.length}個目（のこり ${75 - drawn.length}個）` : "まだ抽選していません";
+    const rec = $("mcRecent");
+    rec.innerHTML = "";
+    drawn.slice(-7, -1).reverse().forEach(n => { const s = document.createElement("span"); s.textContent = `${colOf(n)[0]}-${n}`; rec.append(s); });
+    $("mcDraw").disabled = rolling || drawn.length >= 75;
+    $("mcDraw").textContent = drawn.length >= 75 ? "全部出ました" : "抽選する";
+  }
+  $("mcDraw").addEventListener("click", () => {
+    if (rolling) return;
+    const rest = [];
+    for (let n = 1; n <= 75; n++) if (!drawn.includes(n)) rest.push(n);
+    if (!rest.length) return;
+    Snd.init();
+    rolling = true; $("mcDraw").disabled = true;
+    const pick = rest[rand(rest.length)], t0 = performance.now();
+    const iv = setInterval(() => {
+      showBall(rest[rand(rest.length)]);
+      Snd.beep(900 + rand(500), .03, .05);
+      if (performance.now() - t0 > 1300) {
+        clearInterval(iv);
+        drawn.push(pick); store.set("bingoMC", drawn);
+        rolling = false;
+        paint();
+        replay(ball, "pop");
+        Snd.fanfare(); buzz(60);
+      }
+    }, 70);
+  });
+  $("mcUndo").addEventListener("click", () => {
+    if (rolling || !drawn.length) return;
+    const n = drawn[drawn.length - 1];
+    if (!confirm(`最後の数字（${colOf(n)[0]}-${n}）を取り消しますか？`)) return;
+    drawn.pop(); store.set("bingoMC", drawn); paint();
+  });
+  $("mcReset").addEventListener("click", () => {
+    if (rolling || !drawn.length) return;
+    if (!confirm("抽選の記録をすべて消して、最初からにしますか？")) return;
+    drawn = []; store.set("bingoMC", drawn); paint();
+  });
+  paint();
+}
+
+route();
+})();
+</script>
 </body>
 </html>
