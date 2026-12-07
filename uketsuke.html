@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>受付</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* 受付係用。名簿は暗号化して埋め込み、パスワードで開く。受付の記録はこのスマホの localStorage だけに残る */
+:root{color-scheme:light;--bg:#fff;--ink:#14161f;--sub:#5b6070;--line:#dfe2ea;--panel:#f4f5f9;--gold:#ffd60a;--goldink:#1a1400;--focus:#a87800;--ok:#1d8a43;--okbg:#e5f5ea;--track:#e4e7ee;--warn:#c4271b;--warnbg:#fdecea;--tbg:#14161f}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1220;--ink:#f2f3f7;--sub:#a9aec0;--line:#2b3047;--panel:#181c30;--focus:#ffd60a;--ok:#30d158;--okbg:#103020;--track:#262b40;--warn:#ff6b5e;--warnbg:#3a1714;--tbg:#28304f}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 'BIZ UDPGothic','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;margin:0;overflow-x:clip}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:3}
+[hidden]{display:none!important}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:720px;margin:0 auto}
+.lock{padding-block:calc(env(safe-area-inset-top,0px) + 56px) 40px}
+.lock h1{font-size:30px;margin:0 0 8px}
+.lock p{color:var(--sub);margin:0 0 20px}
+.lock form{display:flex;gap:10px;flex-wrap:wrap}
+.lock input[type=password]{flex:1 1 220px;font:inherit;font-size:18px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);outline:none}
+.lock input[type=password]:focus{border-color:var(--focus)}
+.lock label{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:15px;color:var(--sub)}
+.lock label input{width:20px;height:20px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding-block:calc(env(safe-area-inset-top,0px) + 14px) 12px}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:4px 16px;flex-wrap:wrap}
+h1{font-size:22px;margin:0;line-height:1.15;letter-spacing:-.01em}
+h1 small{display:block;font-size:13px;font-weight:400;color:var(--sub);letter-spacing:0;margin-top:3px}
+.count{white-space:nowrap;color:var(--sub);font-size:15px;line-height:1}
+.count b{font-size:44px;color:var(--ink);letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-right:3px}
+.count em{font-style:normal;display:block;font-size:13px;margin-top:4px}
+.prog{height:8px;border-radius:4px;background:var(--track);margin:10px 0 10px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--ok);border-radius:4px;transition:width .4s}
+.tanto{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--sub)}
+.chip{font:inherit;font-size:14px;min-height:36px;padding:0 12px;border-radius:18px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:700}
+.search{position:relative}
+#q{width:100%;font:inherit;font-size:18px;padding:12px 48px 12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);outline:none;-webkit-appearance:none;appearance:none}
+#q::placeholder{color:var(--sub);font-size:15px}
+#q:focus{border-color:var(--focus)}
+#clr{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;color:var(--sub);font-size:24px;cursor:pointer;border-radius:10px}
+.note{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--warnbg);font-size:14px;line-height:1.5;color:var(--ink)}
+main{padding-block:16px 120px}
+h2{font-size:17px;margin:22px 0 4px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+h2 small{font-size:14px;color:var(--sub);font-weight:400}
+.hint{font-size:14px;color:var(--sub);margin:0 0 10px}
+.list{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:10px 10px 10px 14px;border:1px solid var(--line);border-radius:14px}
+.row.done{background:var(--okbg);border-color:transparent}
+.kana{display:block;font-size:13px;color:var(--sub);line-height:1.3}
+.name{display:block;font-size:20px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.other{display:block;font-size:13px;color:var(--sub);line-height:1.3;margin-top:2px}
+.seat{text-align:center;line-height:1;white-space:nowrap}
+.seat b{font-size:30px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.seat span{font-size:14px;font-weight:700;margin-left:1px}
+.seat small{display:block;font-size:13px;color:var(--sub);margin-top:4px}
+.act{min-width:96px;min-height:48px;padding:0 10px;border-radius:12px;border:0;font:inherit;font-weight:700;font-size:16px;cursor:pointer;background:var(--gold);color:var(--goldink);white-space:nowrap}
+.act:active{transform:translateY(1px)}
+.act:focus-visible,.ghost:focus-visible,.chip:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.act.out{background:transparent;color:var(--ok);border:2px solid var(--ok)}
+.act.sure{background:var(--warn);color:#fff}
+.grp{margin-top:18px}
+.grp h3{font-size:15px;margin:0 0 8px;display:flex;gap:10px;align-items:baseline}
+.grp h3 b{font-size:22px}
+.grp h3 small{font-size:14px;color:var(--sub);font-weight:400}
+.ghost{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.ghost.main{background:var(--gold);border-color:var(--gold);color:var(--goldink);font-weight:700;font-size:17px;min-width:96px}
+.ghost.danger{border-color:var(--warn);color:var(--warn)}
+.ghost.fill{background:var(--warn);border-color:var(--warn);color:#fff}
+.empty{padding:18px 0;color:var(--sub)}
+.empty b{color:var(--ink)}
+details{margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer;font-weight:700;font-size:16px;padding:6px 0}
+details .list{margin-top:10px}
+.adm p{font-size:14px;color:var(--sub);margin:8px 0 12px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.foot{font-size:13px;color:var(--sub);margin-top:28px}
+.toast{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--tbg);color:#fff;border-top:3px solid var(--ok);padding-block:14px calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 24px rgba(0,0,0,.18)}
+.tin{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center}
+.tin p{margin:0;font-size:14px;line-height:1.35}
+.tin p b{display:block;font-size:19px;overflow-wrap:anywhere}
+.tbig{white-space:nowrap;line-height:1;text-align:center}
+.tbig b{font-size:46px;letter-spacing:-.03em;color:#ffd60a}
+.tbig span{font-size:18px;font-weight:700}
+.tbig small{display:block;font-size:13px;margin-top:4px;opacity:.8}
+.toast .ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+@media (max-width:380px){.row{gap:8px;padding-left:12px}.act{min-width:84px}.seat b{font-size:26px}.name{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.prog i{transition:none}}
+</style>
+</head>
+<body>
+
+<section class="lock pad" id="lock">
+  <div class="wrap">
+    <h1>MOC大忘年会 受付</h1>
+    <p id="lockLead">受付係用のページです。配られたQRコードから開くか、パスワードを入れてください。</p>
+    <form id="lockForm" autocomplete="off">
+      <input id="pw" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="パスワード" placeholder="パスワード">
+      <button class="ghost main" type="submit" id="pwGo">開く</button>
+    </form>
+    <label><input type="checkbox" id="remember" checked>このスマホに覚えておく</label>
+    <p class="note" id="lockMsg" role="status" hidden></p>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <header class="bar pad">
+    <div class="wrap">
+      <div class="top">
+        <h1>MOC大忘年会 受付<small>12月9日（水）オーシャンラウンジ</small></h1>
+        <div class="count" aria-live="polite"><b id="nArr">0</b><span>/<span id="nAll">–</span>人</span><em id="left"></em></div>
+      </div>
+      <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+      <div class="tanto" id="tanto"></div>
+      <div class="search">
+        <input id="q" type="text" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="名前かフリガナで探す" placeholder="名前かフリガナの最初の数文字（例：ふじ）">
+        <button id="clr" type="button" aria-label="入力を消す" hidden>×</button>
+      </div>
+      <p class="note" id="note" role="status" hidden></p>
+    </div>
+  </header>
+  <main class="pad">
+    <div class="wrap">
+      <section id="results" hidden></section>
+      <section id="home">
+        <h2 id="waitTitle"></h2>
+        <div id="waitList"></div>
+        <details id="doneBox">
+          <summary>このスマホで受付した人（新しい順）<span id="doneN"></span></summary>
+          <div class="list" id="doneList"></div>
+        </details>
+        <details class="adm">
+          <summary>このスマホの設定</summary>
+          <p>リハーサルで押した記録は、本番の前にここで消してください。名簿は消えません。</p>
+          <div class="btns" id="rsBtns"></div>
+          <p>イベントが終わったら「ロックする」を押すと、このスマホからパスワードを消します。</p>
+          <div class="btns"><button class="ghost" type="button" id="lockNow">ロックする</button></div>
+        </details>
+        <p class="foot">受付の記録は、このスマホの中だけに残ります。ほかの受付係のスマホとは共有されないので、受付は「担当」で分けてください。全体の人数は、受付係みんなの数を足したものです。画面が使えないときは紙の受付名簿にチェックしてください。</p>
+      </section>
+    </div>
+  </main>
+  <div class="toast pad" id="toast" role="status" hidden>
+    <div class="wrap tin">
+      <p>受付しました<b id="tName"></b></p>
+      <div class="tbig"><b id="tTable"></b><span>卓</span><small id="tSeat"></small></div>
+      <button class="ghost" type="button" id="tUndo">取り消す</button>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const BOX = {"s": "q2nGdiZtyzY1MGhU/lbvyA==", "i": "NM/Ygn/fqu8ocf26", "n": 600000, "c": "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"};
+const GYO = ["ア", "カ", "サ", "タ", "ナ", "ハ", "マ", "ヤ", "ラ", "ワ"];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const kata = s => String(s ?? "").normalize("NFKC").replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 96));
+const norm = s => kata(s).replace(/[\s　・]/g, "").toLowerCase();
+const loose = s => norm(s).normalize("NFD").replace(/[゙゚]/g, "");
+const hm = t => { const d = new Date(t); return t && !isNaN(d) ? `${d.getHours()}:${String(d.getMinutes()).padStart(2, "0")}` : ""; };
+const LS = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+const S = { people: [], checks: new Map(), q: "", tanto: "all", halves: null, sure: "", reset: 0 };
+let sureTimer = 0, toastTimer = 0, toastId = "";
+
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function unseal(pass) {
+  const enc = new TextEncoder();
+  const base = await crypto.subtle.importKey("raw", enc.encode(pass), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(BOX.s), iterations: BOX.n, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(BOX.i) }, key, b64(BOX.c));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+
+function setup(data) {
+  S.people = data.people.map((v, i) => {
+    const parts = String(v.k || "").split(/[\s　]+/).filter(Boolean);
+    return { id: "p" + String(i + 1).padStart(2, "0"), name: v.n, kana: v.k, table: v.t, seat: v.s, g: v.g, order: i,
+      k: { kana: norm(v.k), parts: parts.map(norm), name: norm(v.n), lkana: loose(v.k), lparts: parts.map(loose) } };
+  });
+  // 担当を五十音の行で前半・後半に分ける（人数がなるべく半々になる行の切れ目）
+  const cnt = GYO.map((_, g) => S.people.filter(p => p.g === g).length), N = S.people.length;
+  let best = 1, cum = 0, bestD = Infinity;
+  for (let k = 1; k < GYO.length; k++) { cum += cnt[k - 1]; const d = Math.abs(cum - N / 2); if (d < bestD) { bestD = d; best = k; } }
+  const used = g => cnt[g] > 0, label = gs => { const u = gs.filter(used); return u.length ? `${GYO[u[0]]}〜${GYO[u[u.length - 1]]}行` : ""; };
+  const A = [...GYO.keys()].filter(g => g < best), B = [...GYO.keys()].filter(g => g >= best);
+  S.halves = { a: { gs: A, label: label(A) }, b: { gs: B, label: label(B) } };
+  try { S.checks = new Map(Object.entries(JSON.parse(LS.get("uk-checks") || "{}")).map(([k, v]) => [k, Number(v) || 0])); } catch (e) { S.checks = new Map(); }
+  const t = LS.get("uk-tanto"); S.tanto = ["all", "a", "b"].includes(t) ? t : "all";
+  if (!LS.set("uk-test", "1")) note("このブラウザでは受付の記録が残りません（プライベートモードかもしれません）。通常の Safari か Chrome で開いてください。");
+  LS.del("uk-test");
+}
+const inScope = p => S.tanto === "all" || S.halves[S.tanto].gs.includes(p.g);
+function save() { if (!LS.set("uk-checks", JSON.stringify(Object.fromEntries(S.checks)))) note("記録を保存できませんでした。紙の受付名簿にもチェックしてください。"); }
+function score(p, q, lq) {
+  if (p.k.kana.startsWith(q) || p.k.name.startsWith(q)) return 0;
+  if (p.k.parts.some(x => x.startsWith(q)) || p.k.name.includes(q)) return 1;
+  if (p.k.lkana.startsWith(lq) || p.k.lparts.some(x => x.startsWith(lq))) return 2;
+  return -1;
+}
+function row(p, showOther) {
+  const at = S.checks.get(p.id), done = S.checks.has(p.id);
+  let btn;
+  if (!done) btn = `<button class="act" type="button" data-in="${p.id}">受付する</button>`;
+  else if (S.sure === p.id) btn = `<button class="act sure" type="button" data-out="${p.id}">取り消す？</button>`;
+  else btn = `<button class="act out" type="button" data-ask="${p.id}" aria-label="受付済み。押すと取り消し">済 ${esc(hm(at))}</button>`;
+  const other = showOther && !inScope(p) ? `<span class="other">${esc(S.halves[S.tanto === "a" ? "b" : "a"].label)}の担当</span>` : "";
+  return `<div class="row${done ? " done" : ""}"><div><span class="kana">${esc(p.kana)}</span><b class="name">${esc(p.name)}</b>${other}</div>`
+    + `<div class="seat"><b>${esc(p.table)}</b><span>卓</span><small>${p.seat ? "席" + esc(p.seat) : ""}</small></div>${btn}</div>`;
+}
+function render() {
+  const P = S.people.filter(inScope), n = P.length, arrived = P.filter(p => S.checks.has(p.id)).length;
+  $("#nArr").textContent = arrived;
+  $("#nAll").textContent = n;
+  $("#left").textContent = (S.tanto === "all" ? "" : "担当の") + (arrived >= n ? "到着・全員そろいました" : `到着・あと ${n - arrived} 人`);
+  $("#progBar").style.width = n ? `${arrived / n * 100}%` : "0";
+  const H = S.halves;
+  $("#tanto").innerHTML = `担当` + [["all", "全員"], ["a", H.a.label], ["b", H.b.label]].map(([k, l]) => `<button class="chip" type="button" data-tanto="${k}" aria-pressed="${S.tanto === k}">${esc(l)}</button>`).join("");
+  $("#clr").hidden = !S.q;
+  const q = norm(S.q), lq = loose(S.q);
+  $("#results").hidden = !q;
+  $("#home").hidden = !!q;
+  if (q) {
+    const hits = S.people.map(p => [score(p, q, lq), p]).filter(x => x[0] >= 0).sort((a, b) => a[0] - b[0] || a[1].order - b[1].order).map(x => x[1]);
+    $("#results").innerHTML = hits.length
+      ? `<p class="hint">「${esc(S.q.trim())}」で ${hits.length} 人</p><div class="list">${hits.map(p => row(p, true)).join("")}</div>`
+      : `<p class="empty"><b>「${esc(S.q.trim())}」に当てはまる人がいません。</b><br>フリガナの先頭か、漢字の一部で探してください。名簿にない方は、紙の受付名簿の余白に名前を書いて、幹事に知らせてください。</p>`;
+    return;
+  }
+  const wait = P.filter(p => !S.checks.has(p.id));
+  $("#waitTitle").innerHTML = `まだ来ていない人<small>${wait.length} 人・五十音順</small>`;
+  $("#waitList").innerHTML = !wait.length ? `<p class="empty"><b>担当の受付が全員終わりました。</b></p>`
+    : GYO.map((g, gi) => { const m = wait.filter(p => p.g === gi); return m.length ? `<div class="grp"><h3><b>${g}行</b><small>あと ${m.length} 人</small></h3><div class="list">${m.map(p => row(p, false)).join("")}</div></div>` : ""; }).join("");
+  const done = S.people.filter(p => S.checks.has(p.id)).sort((a, b) => (S.checks.get(b.id) || 0) - (S.checks.get(a.id) || 0));
+  $("#doneN").textContent = `　${done.length} 人`;
+  $("#doneList").innerHTML = done.length ? done.map(p => row(p, false)).join("") : `<p class="empty">まだいません。</p>`;
+  $("#rsBtns").innerHTML = S.reset
+    ? `<span>このスマホの受付記録 ${S.checks.size} 件を消します。よろしいですか？</span><button class="ghost fill" type="button" id="rsGo">消す</button><button class="ghost" type="button" id="rsNo">やめる</button>`
+    : `<button class="ghost danger" type="button" id="rsAsk"${S.checks.size ? "" : " disabled"}>受付記録をすべて消す</button>`;
+}
+function note(msg) { $("#note").textContent = msg || ""; $("#note").hidden = !msg; }
+function showToast(p) {
+  toastId = p.id;
+  $("#tName").textContent = p.name + " さん";
+  $("#tTable").textContent = p.table;
+  $("#tSeat").textContent = p.seat ? "席" + p.seat : "";
+  $("#toast").hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, 6000);
+}
+function hideToast() { $("#toast").hidden = true; toastId = ""; }
+function checkIn(id) {
+  const p = S.people.find(x => x.id === id);
+  if (!p || S.checks.has(id)) return;
+  S.checks.set(id, Date.now()); save();
+  if (S.q) { S.q = ""; $("#q").value = ""; $("#q").blur(); }
+  render(); showToast(p);
+}
+function checkOut(id) {
+  if (!S.checks.has(id)) return;
+  S.checks.delete(id); S.sure = ""; save();
+  if (toastId === id) hideToast();
+  render();
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.dataset.in) checkIn(b.dataset.in);
+  else if (b.dataset.ask) { S.sure = b.dataset.ask; clearTimeout(sureTimer); sureTimer = setTimeout(() => { S.sure = ""; render(); }, 4000); render(); }
+  else if (b.dataset.out) checkOut(b.dataset.out);
+  else if (b.dataset.tanto) { S.tanto = b.dataset.tanto; LS.set("uk-tanto", S.tanto); render(); }
+  else if (b.id === "tUndo") { if (toastId) checkOut(toastId); }
+  else if (b.id === "clr") { S.q = ""; $("#q").value = ""; render(); $("#q").focus(); }
+  else if (b.id === "rsAsk") { S.reset = 1; render(); }
+  else if (b.id === "rsNo") { S.reset = 0; render(); }
+  else if (b.id === "rsGo") { S.checks.clear(); save(); S.reset = 0; hideToast(); render(); }
+  else if (b.id === "lockNow") {
+    LS.del("uk-pass");
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    location.reload();
+  }
+});
+$("#q").addEventListener("input", e => { S.q = e.target.value; render(); });
+$("#q").addEventListener("keydown", e => {
+  if (e.key === "Enter") e.target.blur();
+  if (e.key === "Escape") { S.q = ""; e.target.value = ""; render(); }
+});
+
+function lockMsg(m) { $("#lockMsg").textContent = m || ""; $("#lockMsg").hidden = !m; }
+async function tryOpen(pass, remember) {
+  try {
+    const data = await unseal(pass);
+    if (remember) LS.set("uk-pass", pass);
+    lockMsg("");
+    setup(data);
+    $("#lock").hidden = true;
+    $("#app").hidden = false;
+    render();
+    return true;
+  } catch (e) { return false; }
+}
+$("#lockForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const pass = $("#pw").value.trim();
+  if (!pass) return;
+  $("#pwGo").disabled = true; lockMsg("確認しています…");
+  const ok = await tryOpen(pass, $("#remember").checked);
+  $("#pwGo").disabled = false;
+  lockMsg(ok ? "" : "パスワードが違います。配られたカードを確認してください。");
+});
+async function start() {
+  if (!BOX || !window.crypto || !crypto.subtle) {
+    $("#lockForm").hidden = true;
+    lockMsg("このブラウザでは開けません。Safari か Chrome で https:// のアドレスを開いてください。");
+    return;
+  }
+  const fromHash = (location.hash.match(/[#&]k=([^&]+)/) || [])[1];
+  if (fromHash) { lockMsg("開いています…"); if (await tryOpen(decodeURIComponent(fromHash), true)) return; }
+  const saved = LS.get("uk-pass");
+  if (saved && await tryOpen(saved, true)) return;
+  if (saved) LS.del("uk-pass");
+  lockMsg(fromHash ? "QRコードのパスワードが古いようです。幹事に確認してください。" : "");
+}
+start();
+}
+</script>
+</body>
+</html>
