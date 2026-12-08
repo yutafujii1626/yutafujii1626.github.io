@@ -154,7 +154,8 @@ h1{font:400 clamp(26px,7vw,36px)/1.12 var(--dela);letter-spacing:-.01em;margin:1
 
 /* 10秒ストップ */
 .stopbox{display:grid;justify-items:center;gap:4px;padding:26px 16px 22px;border-radius:24px;background:radial-gradient(90% 70% at 50% 0%,#1f2a24,var(--panel));border:1px solid var(--line);text-align:center;transition:box-shadow .3s}
-.clock{font:400 clamp(72px,24vw,128px)/1 var(--dela);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.clock{font:400 clamp(72px,24vw,128px)/1 var(--dela);font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap;line-height:clamp(72px,24vw,128px)}
+/* 10秒をこえて桁が増えても「秒」を折り返さない（JSで1行に収まる大きさに縮める）。行の高さは固定して、下のボタンが動かないように */
 .clock small{font-size:.32em;margin-left:.08em}
 .clock.hide{color:var(--sub);animation:breathe 1.2s ease-in-out infinite}
 .diff{font-weight:900;font-size:20px;min-height:1.6em}
@@ -1349,9 +1350,15 @@ window.addEventListener("hashchange", route);
 /* ================= 10秒ぴったりストップ ================= */
 {
   const box = $("stopBox"), clock = $("stopClock"), diff = $("stopDiff"), btn = $("stopBtn"), again = $("stopAgain");
-  let state = "idle", t0 = 0, iv = 0, tries = store.get("stopTries", 0) | 0;
+  let state = "idle", t0 = 0, iv = 0, doneAt = 0, tries = store.get("stopTries", 0) | 0;
   const paintTries = () => { $("stopTries").textContent = state === "done" ? `${tries}回目の結果` : `これから ${tries + 1}回目`; };
-  const setClock = s => { clock.innerHTML = ""; clock.append(s); const u = document.createElement("small"); u.textContent = "秒"; clock.append(u); };
+  // 数字が枠に入りきらないとき（10秒をこえて桁が増えたときなど）は、1行のまま文字を小さくする
+  function fitClock() {
+    clock.style.fontSize = "";
+    const cs = getComputedStyle(box), avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), w = clock.scrollWidth;
+    if (avail > 0 && w > avail) clock.style.fontSize = Math.floor(parseFloat(getComputedStyle(clock).fontSize) * avail / w) + "px";
+  }
+  const setClock = s => { clock.innerHTML = ""; clock.append(s); const u = document.createElement("small"); u.textContent = "秒"; clock.append(u); fitClock(); };
   function idle() {
     clearInterval(iv);
     state = "idle";
@@ -1387,7 +1394,7 @@ window.addEventListener("hashchange", route);
     } else if (state === "run") {
       const el = (performance.now() - t0) / 1000;
       clearInterval(iv);
-      state = "done";
+      state = "done"; doneAt = performance.now();
       tries++; store.set("stopTries", tries);
       const v = Math.floor(el * 100) / 100, dv = Math.round((v - 10) * 100) / 100, a = Math.abs(dv);
       clock.classList.remove("hide");
@@ -1401,7 +1408,11 @@ window.addEventListener("hashchange", route);
   }
   btn.addEventListener("pointerdown", e => { e.preventDefault(); press(); });
   btn.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); if (!e.repeat) press(); } });
-  again.addEventListener("click", idle);
+  // 「ストップ」を押した指のタップが、そのまま「もう一回」に当たって結果が消えないように、止めた直後は受け付けない
+  again.addEventListener("click", () => { if (performance.now() - doneAt < 800) return; idle(); });
+  addEventListener("resize", () => { if (!$("v-stop").offsetParent) return; fitClock(); });
+  onEnter.stop = fitClock;
+  if (document.fonts) document.fonts.ready.then(() => { if ($("v-stop").offsetParent) fitClock(); });  // 文字の形が読み込まれたら測り直す
   $("stopReset").addEventListener("click", () => {
     if (!confirm("挑戦回数を0に戻しますか？\n（司会の指示があったときだけ）")) return;
     tries = 0; store.set("stopTries", 0); idle();
