@@ -329,6 +329,77 @@ h1{font:400 clamp(26px,7vw,36px)/1.12 var(--dela);letter-spacing:-.01em;margin:1
 .lc{display:inline-block;width:14px;height:14px;margin-right:6px;border-radius:4px;vertical-align:-2px;background:var(--c);box-shadow:0 0 0 1px #0002}
 .kujino{margin:12px 0 0;text-align:right;font-weight:800;color:#5b6070;font-size:13px}
 
+/* ひとりで挑戦（追加の6つ）の共通の枠。スタート・3・2・1・結果は、遊ぶ場所の上に重ねて出す */
+.gbox{padding:12px;border-radius:24px;background:var(--panel);border:1px solid var(--line)}
+.ghead{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.ghead div{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:0 14px;border-radius:14px;background:#0f1320;border:1px solid var(--line)}
+.ghead span{font-weight:800;font-size:13px;color:var(--sub);white-space:nowrap}
+.ghead b{font:400 26px/1 var(--dela);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ghead b.alert{color:var(--F)}
+.ghead b.pen{animation:pen .5s ease-out}
+.garea{position:relative}
+.gover{position:absolute;inset:0;z-index:5;display:grid;place-items:center;align-content:center;gap:10px;padding:16px;border:0;border-radius:16px;background:#0b0d14e6;color:var(--ink);text-align:center}
+.gover b{font:400 clamp(36px,11vw,56px)/1.1 var(--dela);font-variant-numeric:tabular-nums}
+.gover span{font-weight:900;font-size:16px;color:var(--sub);white-space:pre-line;line-height:1.6}
+.gover.count b{font-size:clamp(72px,24vw,120px)}
+.gover.res b{color:var(--C)}
+.gover.res span{color:var(--ink)}
+
+/* 数字タッチ */
+.numgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.nc{aspect-ratio:1;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--panel2);font:400 clamp(20px,6.6vw,32px)/1 var(--dela);font-variant-numeric:tabular-nums;touch-action:none;user-select:none;-webkit-user-select:none}
+.nc.ok{background:transparent;border-color:transparent;color:#353b52}
+.nc.ng{animation:ng .35s ease-out}
+
+/* 色ちがい探し */
+.oddgrid{--n:2;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-rows:repeat(var(--n),minmax(0,1fr));gap:6px;width:min(100%,58svh);aspect-ratio:1;margin:0 auto}
+.oc{padding:0;border:0;border-radius:calc(24px / var(--n) + 4px);background:var(--panel2);touch-action:none;user-select:none;-webkit-user-select:none}
+
+/* 色と文字 */
+.iroq{display:grid;place-items:center;align-content:center;gap:4px;min-height:min(32svh,220px);padding:12px;border-radius:18px;background:#0f1320;border:1px solid var(--line)}
+.iroq small{font-weight:800;font-size:14px;color:var(--sub)}
+.iroq b{font:400 clamp(88px,30vw,150px)/1 var(--dela)}
+.iroq.okf{animation:okf .35s ease-out}
+.iroq.ngf{animation:ngf .45s ease-out}
+.irobtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.irobtns button{min-height:80px;border:1px solid var(--line);border-radius:16px;background:var(--panel2);font:400 36px/1 var(--dela);touch-action:none;user-select:none;-webkit-user-select:none}
+.irobtns button:active{transform:scale(.97)}
+
+/* もぐらたたき（もぐらは図形で描く。穴のふちより下は見せない） */
+.molegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hole{position:relative;aspect-ratio:1;padding:0;border:0;border-radius:18px;background:var(--panel2);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.hole::before{content:"";position:absolute;left:10%;right:10%;bottom:9%;height:20%;border-radius:50%;background:#05060a;box-shadow:inset 0 5px 0 #000}
+.pit{position:absolute;left:0;right:0;top:0;bottom:19%;overflow:hidden;pointer-events:none}
+.hole i{position:absolute;left:19%;right:19%;bottom:-4%;height:84%;border-radius:50% 50% 22% 22%/62% 62% 20% 20%;background-color:var(--mc,#8a5a32);background-image:radial-gradient(circle at 33% 36%,#111 0 5%,#fff 5.5% 11%,transparent 11.5%),radial-gradient(circle at 67% 36%,#111 0 5%,#fff 5.5% 11%,transparent 11.5%),radial-gradient(ellipse 10% 7% at 50% 55%,#ff8fa3 0 90%,transparent 100%),radial-gradient(ellipse 30% 20% at 50% 60%,var(--mm,#d9b38c) 0 90%,transparent 100%);transform:translateY(105%);transition:transform .1s ease-out}
+.hole.up i{transform:none}
+.hole.hit i{transition-duration:.18s}
+.hole.gold{--mc:#ffcc00;--mm:#fff1a8}
+.hole.gold.up{box-shadow:inset 0 0 0 3px var(--C)}
+.hole.bomb i{left:17%;right:17%;bottom:6%;height:auto;aspect-ratio:1;border-radius:50%;background:linear-gradient(45deg,transparent 40%,#fff 40% 60%,transparent 60%) center/58% 58% no-repeat,linear-gradient(-45deg,transparent 40%,#fff 40% 60%,transparent 60%) center/58% 58% no-repeat,var(--A)}
+.hole em{position:absolute;left:0;right:0;top:10%;text-align:center;font:400 30px/1 var(--dela);font-style:normal;color:var(--C);opacity:0;pointer-events:none;text-shadow:0 2px 8px #000c}
+.hole.hit em{animation:float .6s ease-out forwards}
+.hole.hit.bomb em{color:#ff8a80}
+
+/* 神経衰弱 */
+.pairgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pcard{position:relative;aspect-ratio:5/6;padding:0;border:0;background:none;perspective:600px;touch-action:none;user-select:none;-webkit-user-select:none}
+.pcard i,.pcard b{position:absolute;inset:0;display:grid;place-items:center;border-radius:12px;-webkit-backface-visibility:hidden;backface-visibility:hidden;transition:transform .28s ease}
+.pcard i{background:repeating-linear-gradient(45deg,#272d42 0 7px,#1d2233 7px 14px);border:1px solid var(--line)}
+.pcard i::after{content:"";width:26%;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--A),var(--F),var(--C),var(--D),var(--B),var(--E),var(--A));opacity:.75}
+.pcard b{background:#fbf8f1;font:400 clamp(30px,9.5vw,46px)/1 var(--dela);transform:rotateY(180deg);box-shadow:inset 0 -4px 0 #0002}
+.pcard.open i{transform:rotateY(-180deg)}
+.pcard.open b{transform:none}
+.pcard.got b{box-shadow:inset 0 0 0 3px currentColor,inset 0 -4px 0 #0002}
+
+/* 順番おぼえ（4つ合わせて丸く見えるよう、外側の角を大きく丸める） */
+.seqpad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:12px;width:min(100%,56svh);aspect-ratio:1;margin:0 auto}
+.sp{padding:0;border:0;border-radius:22px;background:var(--c);opacity:.3;transition:opacity .1s,box-shadow .1s,transform .1s;touch-action:none;user-select:none;-webkit-user-select:none}
+.sp:nth-child(1){border-top-left-radius:62%}
+.sp:nth-child(2){border-top-right-radius:62%}
+.sp:nth-child(3){border-bottom-left-radius:62%}
+.sp:nth-child(4){border-bottom-right-radius:62%}
+.sp.lit{opacity:1;box-shadow:0 0 0 4px #fff,0 0 44px var(--c);transform:scale(.97)}
+
 @keyframes flash{from{opacity:.6}to{opacity:0}}
 @keyframes shake{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
 @keyframes breathe{0%,100%{opacity:.45}50%{opacity:1}}
@@ -337,7 +408,12 @@ h1{font:400 clamp(26px,7vw,36px)/1.12 var(--dela);letter-spacing:-.01em;margin:1
 @keyframes bump{0%{transform:scale(1.12)}100%{transform:scale(1)}}
 @keyframes winp{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 @keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
-@media(prefers-reduced-motion:reduce){.glow::after,.bc.win,.clock.hide,.kujibox.shake .kbox{animation:none}.glow.rain,.fx{animation-duration:24s}}
+@keyframes pen{0%{color:var(--A);transform:scale(1.25)}100%{transform:none}}
+@keyframes ng{0%{background:var(--A);color:#fff}100%{background:var(--panel2)}}
+@keyframes okf{0%{box-shadow:0 0 0 4px var(--D)}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes ngf{0%{box-shadow:0 0 0 4px var(--A);transform:translateX(-6px)}30%{transform:translateX(6px)}60%{transform:translateX(-3px)}100%{box-shadow:0 0 0 0 transparent;transform:none}}
+@keyframes float{0%{opacity:1;transform:translateY(8px) scale(.8)}30%{opacity:1;transform:translateY(0) scale(1.15)}100%{opacity:0;transform:translateY(-14px)}}
+@media(prefers-reduced-motion:reduce){.glow::after,.bc.win,.clock.hide,.kujibox.shake .kbox{animation:none}.glow.rain,.fx{animation-duration:24s}.pcard i,.pcard b{transition:none}}
 @media(max-width:360px){.line{grid-template-columns:minmax(0,1fr)}}
 @media(max-height:620px){#v-pen .cue{display:none}}
 </style>
@@ -366,6 +442,12 @@ h1{font:400 clamp(26px,7vw,36px)/1.12 var(--dela);letter-spacing:-.01em;margin:1
       <a class="game" href="#stop"><b style="--c:var(--D);--t:#04210d">10</b><span><strong>10秒ぴったりストップ</strong><small>時計が消えたら、体内時計で10秒をねらおう</small></span></a>
       <a class="game" href="#tap"><b style="--c:var(--F);--t:#2a1600">連</b><span><strong>連打チャレンジ</strong><small>10秒で何回タップできる？卓の合計で勝負</small></span></a>
       <a class="game" href="#react"><b style="--c:var(--E)">反</b><span><strong>反射神経テスト</strong><small>画面が緑になった瞬間にタップしよう</small></span></a>
+      <a class="game" href="#num"><b style="--c:var(--B)">数</b><span><strong>数字タッチ</strong><small>1から25まで順番にタッチ。タイムで勝負</small></span></a>
+      <a class="game" href="#odd"><b style="--c:var(--E)">色</b><span><strong>色ちがい探し</strong><small>1つだけ色がちがうマスを、30秒で何個見つけられる？</small></span></a>
+      <a class="game" href="#iro"><b style="--c:var(--C);--t:#1a1400">字</b><span><strong>色と文字</strong><small>字にだまされずに、文字の色を答えよう</small></span></a>
+      <a class="game" href="#mole"><b style="--c:#8a5a32">叩</b><span><strong>もぐらたたき</strong><small>30秒で何点とれる？金色のもぐらは3点</small></span></a>
+      <a class="game" href="#pair"><b style="--c:var(--A)">札</b><span><strong>神経衰弱</strong><small>16枚のカードから、同じ字の2枚をそろえよう</small></span></a>
+      <a class="game" href="#seq"><b class="rain">順</b><span><strong>順番おぼえ</strong><small>光った順番を覚えて、同じ順にタッチ</small></span></a>
       <a class="game" href="#kuji"><b class="paper">吉</b><span><strong>2027年のおみくじ</strong><small>来年の運勢を占おう。1人1回</small></span></a>
       <p class="menuhead">司会用</p>
       <a class="game" href="#cheer"><b style="--c:var(--A)">声</b><span><strong>歓声メーター</strong><small>卓ごとの歓声の大きさを、スマホのマイクで測ります</small></span></a>
@@ -792,6 +874,153 @@ h1{font:400 clamp(26px,7vw,36px)/1.12 var(--dela);letter-spacing:-.01em;margin:1
   </div>
 </section>
 
+<!-- ================= 数字タッチ ================= -->
+<section class="view" id="v-num">
+  <div class="wrap">
+    <div class="top"><a class="backlink" href="#">‹ メニュー</a></div>
+    <h1>数字タッチ</h1>
+    <p class="cue">1から25まで、順番にタッチ。タイムが短いほど勝ち！</p>
+    <div class="gbox">
+      <div class="ghead"><div><span>つぎ</span><b id="numNext">1</b></div><div><span>タイム</span><b id="numTime">0.00</b></div></div>
+      <div class="garea"><div class="numgrid" id="numGrid"></div><button class="gover" id="numOver" type="button"><b></b><span></span></button></div>
+    </div>
+    <p class="tries" id="numBest"></p>
+    <section class="how">
+      <h2>遊び方</h2>
+      <ol>
+        <li><p>「スタート」を押すと、3・2・1のあとに1〜25の数字がばらばらに並びます。</p></li>
+        <li><p>1から順番に、できるだけ速くタッチします。上の「つぎ」に、次に押す数字が出ます。</p></li>
+        <li><p>25を押したときのタイムが結果です。短いほど勝ち！</p></li>
+      </ol>
+      <div class="tips"><div>ちがう数字を押してもタイムは止まりません。あわてずに探そう。</div><div>結果を卓で見せ合って、一番の人を決めよう。</div></div>
+    </section>
+  </div>
+</section>
+
+<!-- ================= 色ちがい探し ================= -->
+<section class="view" id="v-odd">
+  <div class="wrap">
+    <div class="top"><a class="backlink" href="#">‹ メニュー</a></div>
+    <h1>色ちがい探し</h1>
+    <p class="cue">1つだけ色がちがうマスをタッチ。30秒で何個見つけられる？</p>
+    <div class="gbox">
+      <div class="ghead"><div><span>のこり</span><b id="oddTime">30.0</b></div><div><span>見つけた</span><b id="oddScore">0</b></div></div>
+      <div class="garea"><div class="oddgrid" id="oddGrid"></div><button class="gover" id="oddOver" type="button"><b></b><span></span></button></div>
+    </div>
+    <p class="tries" id="oddBest"></p>
+    <section class="how">
+      <h2>遊び方</h2>
+      <ol>
+        <li><p>3・2・1のあと、同じ色のマスが並びます。その中に1つだけ、少し色がちがうマスがあります。</p></li>
+        <li><p>ちがうマスをタッチすると、次の問題に進みます。進むほどマスが増えて、色の差も小さくなります。</p></li>
+        <li><p>30秒で見つけた数が結果です。</p></li>
+      </ol>
+      <div class="tips"><div>まちがったマスを押すと、のこり時間が1秒へります。</div><div>結果を卓で見せ合って、一番の人を決めよう。</div></div>
+    </section>
+  </div>
+</section>
+
+<!-- ================= 色と文字 ================= -->
+<section class="view" id="v-iro">
+  <div class="wrap">
+    <div class="top"><a class="backlink" href="#">‹ メニュー</a></div>
+    <h1>色と文字</h1>
+    <p class="cue">書いてある字ではなく、文字の「色」を答えよう。30秒勝負！</p>
+    <div class="gbox">
+      <div class="ghead"><div><span>のこり</span><b id="iroTime">30.0</b></div><div><span>正解</span><b id="iroScore">0</b></div></div>
+      <div class="garea">
+        <div class="iroq" id="iroQ"><small>この文字の「色」はどれ？</small><b id="iroWord">？</b></div>
+        <div class="irobtns" id="iroBtns"><button type="button" data-c="0">赤</button><button type="button" data-c="1">青</button><button type="button" data-c="2">黄</button><button type="button" data-c="3">白</button></div>
+        <button class="gover" id="iroOver" type="button"><b></b><span></span></button>
+      </div>
+    </div>
+    <p class="tries" id="iroBest"></p>
+    <section class="how">
+      <h2>遊び方</h2>
+      <ol>
+        <li><p>3・2・1のあと、色のついた文字が出ます。</p></li>
+        <li><p>書いてある字ではなく、文字の「色」を下のボタンからえらびます。たとえば、黄色で「青」と書いてあれば「黄」が正解です。</p></li>
+        <li><p>30秒で正解した数が結果です。</p></li>
+      </ol>
+      <div class="tips"><div>まちがえると、のこり時間が1秒へります。</div><div>結果を卓で見せ合って、一番の人を決めよう。</div></div>
+    </section>
+  </div>
+</section>
+
+<!-- ================= もぐらたたき ================= -->
+<section class="view" id="v-mole">
+  <div class="wrap">
+    <div class="top"><a class="backlink" href="#">‹ メニュー</a></div>
+    <h1>もぐらたたき</h1>
+    <p class="cue">顔を出したもぐらをタッチ。赤い「×」はさわっちゃダメ！</p>
+    <div class="gbox">
+      <div class="ghead"><div><span>のこり</span><b id="moleTime">30.0</b></div><div><span>点数</span><b id="moleScore">0</b></div></div>
+      <div class="garea"><div class="molegrid" id="moleGrid"></div><button class="gover" id="moleOver" type="button"><b></b><span></span></button></div>
+    </div>
+    <p class="tries" id="moleBest"></p>
+    <section class="how">
+      <h2>遊び方</h2>
+      <ol>
+        <li><p>3・2・1のあと、穴からもぐらが顔を出します。</p></li>
+        <li><p>出ているあいだにタッチすると1点。金色のもぐらは3点です。</p></li>
+        <li><p>赤い「×」をさわると3点へります。</p></li>
+        <li><p>30秒の合計点が結果です。後半ほど速くなります。</p></li>
+      </ol>
+      <div class="tips"><div>指は何本使ってもOKです。</div><div>結果を卓で見せ合って、一番の人を決めよう。</div></div>
+    </section>
+  </div>
+</section>
+
+<!-- ================= 神経衰弱 ================= -->
+<section class="view" id="v-pair">
+  <div class="wrap">
+    <div class="top"><a class="backlink" href="#">‹ メニュー</a></div>
+    <h1>神経衰弱</h1>
+    <p class="cue">カードを2枚ずつめくって、同じ字の2枚をそろえよう。</p>
+    <div class="gbox">
+      <div class="ghead"><div><span>タイム</span><b id="pairTime">0.0</b></div><div><span>めくった回数</span><b id="pairTurns">0</b></div></div>
+      <div class="garea"><div class="pairgrid" id="pairGrid"></div><button class="gover" id="pairOver" type="button"><b></b><span></span></button></div>
+    </div>
+    <p class="tries" id="pairBest"></p>
+    <section class="how">
+      <h2>遊び方</h2>
+      <ol>
+        <li><p>3・2・1のあと、16枚のカードを2枚ずつめくります。</p></li>
+        <li><p>同じ字の2枚がそろうと、表のまま残ります。ちがうときは裏にもどります。</p></li>
+        <li><p>8組ぜんぶそろえるまでのタイムが結果です。短いほど勝ち！</p></li>
+      </ol>
+      <div class="tips"><div>ちがう2枚が表のときに次のカードを押すと、すぐ裏にもどって続けられます。</div><div>結果を卓で見せ合って、一番の人を決めよう。</div></div>
+    </section>
+  </div>
+</section>
+
+<!-- ================= 順番おぼえ ================= -->
+<section class="view" id="v-seq">
+  <div class="wrap">
+    <div class="top"><a class="backlink" href="#">‹ メニュー</a></div>
+    <h1>順番おぼえ</h1>
+    <p class="cue">光った順番を覚えて、同じ順にタッチ。何個まで覚えられる？</p>
+    <div class="gbox">
+      <div class="ghead"><div><span>レベル</span><b id="seqLevel">0</b></div><div><span>いま</span><b id="seqNow">—</b></div></div>
+      <div class="garea">
+        <div class="seqpad" id="seqPad"><button class="sp" type="button" data-i="0" style="--c:var(--A)" aria-label="赤"></button><button class="sp" type="button" data-i="1" style="--c:var(--B)" aria-label="青"></button><button class="sp" type="button" data-i="2" style="--c:var(--C)" aria-label="黄"></button><button class="sp" type="button" data-i="3" style="--c:var(--D)" aria-label="緑"></button></div>
+        <button class="gover" id="seqOver" type="button"><b></b><span></span></button>
+      </div>
+    </div>
+    <p class="tries" id="seqBest"></p>
+    <section class="how">
+      <h2>遊び方</h2>
+      <ol>
+        <li><p>3・2・1のあと、4つのボタンが順番に光ります。</p></li>
+        <li><p>光りおわったら（上の「いま」が「タッチ」になったら）、同じ順番でタッチします。</p></li>
+        <li><p>合っていれば1つ増えて、次の問題に進みます。まちがえたら終わりです。</p></li>
+        <li><p>何個まで覚えられたか（レベル）が結果です。</p></li>
+      </ol>
+      <div class="tips"><div>ボタンごとに音が鳴ります。マナーモードを切ると覚えやすくなります。</div><div>結果を卓で見せ合って、一番の人を決めよう。</div></div>
+    </section>
+  </div>
+</section>
+
 <!-- ================= おみくじ ================= -->
 <section class="view" id="v-kuji">
   <div class="wrap">
@@ -999,7 +1228,8 @@ const fmtMS = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
 /* ---------- 画面の切り替え ---------- */
 const TITLES = { menu: "忘年会スマホゲーム", pen: "ペンライト・サバイバル", wolf: "ワードウルフ", flip: "以心伝心フリップ", bell: "スマホ・ハンドベル", stop: "10秒ぴったりストップ", bingo: "スマホビンゴ", mc: "ビンゴ抽選（司会用）",
-  guess: "お題当て", draw: "お絵かき当て", koko: "古今東西", spin: "指名ルーレット", tap: "連打チャレンジ", react: "反射神経テスト", kuji: "2027年のおみくじ", cheer: "歓声メーター（司会用）" };
+  guess: "お題当て", draw: "お絵かき当て", koko: "古今東西", spin: "指名ルーレット", tap: "連打チャレンジ", react: "反射神経テスト", kuji: "2027年のおみくじ", cheer: "歓声メーター（司会用）",
+  num: "数字タッチ", odd: "色ちがい探し", iro: "色と文字", mole: "もぐらたたき", pair: "神経衰弱", seq: "順番おぼえ" };
 const onEnter = {}, onLeave = {};
 function route() {
   let k = location.hash.replace(/^#\/?/, "") || "menu";
@@ -2009,6 +2239,297 @@ const headHTML = () => BL.map(([L, c, t]) => `<div class="bh" style="--c:${c};--
   pad.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); if (!e.repeat) hit(); } });
   idle(); paintBest();
   onLeave.react = () => { if (state === "wait" || state === "go") idle(); };
+}
+
+/* ================= ひとりで挑戦（追加の6つ）の共通部品 ================= */
+// すぐ反応するよう pointerdown で受ける（キーボードの Enter・スペースは click で受ける）
+function onTap(root, sel, fn) {
+  root.addEventListener("pointerdown", e => { const b = e.target.closest(sel); if (!b || !root.contains(b)) return; e.preventDefault(); fn(b); });
+  root.addEventListener("click", e => { if (e.detail !== 0) return; const b = e.target.closest(sel); if (b && root.contains(b)) fn(b); });
+}
+// 遊ぶ場所の上に「スタート → 3・2・1 → 結果」を重ねて出す。
+// 結果を出したあと1.2秒は受け付けない（夢中でタップしていた指が、そのまま「もう一回」にならないように）
+// o: reset() 盤を初期状態に / start() 遊び始め / stop() タイマーを止める / fmt(値) / comment(値) / lower 小さいほど良い / noDing
+function solo(key, o) {
+  const over = $(key + "Over"), big = over.querySelector("b"), sub = over.querySelector("span"), bestEl = $(key + "Best");
+  const g = { state: "idle" };
+  let best = +store.get(key + "Best", 0) || 0, lockTo = 0, cancel = null, hint = 0;
+  const paintBest = () => { bestEl.textContent = best > 0 ? `このスマホの自己ベスト：${o.fmt(best)}` : ""; };
+  const show = (b, s, cls) => { big.textContent = b; sub.textContent = s; over.className = "gover" + (cls ? " " + cls : ""); over.hidden = false; };
+  function idle() {
+    if (cancel) cancel();
+    cancel = null; clearTimeout(hint);
+    o.stop(); g.state = "idle"; o.reset();
+    show("スタート", "タップで始める");
+  }
+  over.addEventListener("click", () => {
+    if (g.state === "count" || g.state === "run" || performance.now() < lockTo) return;
+    Snd.init(); clearTimeout(hint);
+    o.reset(); g.state = "count";
+    cancel = countdown(k => show(String(k), "よーい…", "count"), () => { cancel = null; g.state = "run"; over.hidden = true; o.start(); });
+  });
+  g.finish = v => {
+    o.stop(); g.state = "done";
+    const nb = o.lower ? v > 0 && (!best || v < best) : v > best;
+    if (nb) { best = v; store.set(key + "Best", v); }
+    paintBest();
+    const line = o.comment(v) + (nb ? "　自己ベスト更新！" : "");
+    show(o.fmt(v), line, "res");
+    lockTo = performance.now() + 1200;
+    hint = setTimeout(() => { if (g.state === "done") sub.textContent = line + "\nタップでもう一回"; }, 1200);
+    if (nb) Snd.fanfare(); else if (!o.noDing) Snd.ding();
+    buzz([80, 40, 120]);
+  };
+  onLeave[key] = () => { if (g.state === "count" || g.state === "run") idle(); };
+  idle(); paintBest();
+  return g;
+}
+
+/* ================= 数字タッチ ================= */
+{
+  const grid = $("numGrid"), nextEl = $("numNext"), tm = $("numTime"), N = 25, cells = [];
+  let next = 1, t0 = 0, iv = 0;
+  for (let i = 0; i < N; i++) { const b = document.createElement("button"); b.type = "button"; b.className = "nc"; cells.push(b); grid.append(b); }
+  const sec = v => (v / 100).toFixed(2);  // 記録は 1/100秒単位の整数
+  const g = solo("num", {
+    lower: true,
+    fmt: v => sec(v) + "秒",
+    comment: v => v < 1200 ? "神業！" : v < 1600 ? "すごい！" : v < 2000 ? "速い！" : v < 2800 ? "まずまず" : "落ち着いていこう…",
+    reset() { next = 1; nextEl.textContent = "1"; tm.textContent = "0.00"; cells.forEach(c => { c.textContent = ""; c.className = "nc"; delete c.dataset.n; }); },
+    start() {
+      const nums = shuffle([...Array(N)].map((_, i) => i + 1));
+      cells.forEach((c, i) => { c.textContent = nums[i]; c.dataset.n = nums[i]; });
+      t0 = performance.now();
+      iv = setInterval(() => { tm.textContent = ((performance.now() - t0) / 1000).toFixed(2); }, 30);
+    },
+    stop() { clearInterval(iv); iv = 0; }
+  });
+  onTap(grid, ".nc", b => {
+    if (g.state !== "run" || b.classList.contains("ok")) return;
+    if (+b.dataset.n !== next) { replay(b, "ng"); Snd.beep(180, .1, .08, "sawtooth"); buzz(40); return; }
+    b.classList.add("ok");
+    Snd.beep(520 + next * 24, .05, .07, "triangle");
+    if (next < N) { next++; nextEl.textContent = next; return; }
+    const v = Math.round((performance.now() - t0) / 10);
+    tm.textContent = sec(v); nextEl.textContent = "—";
+    g.finish(v);
+  });
+}
+
+/* ================= 色ちがい探し ================= */
+{
+  const grid = $("oddGrid"), tm = $("oddTime"), sc = $("oddScore"), LEN = 30;
+  let t0 = 0, iv = 0, found = 0, pen = 0, odd = -1;
+  function paint(size, colorOf) {
+    grid.style.setProperty("--n", size);
+    grid.textContent = "";
+    for (let i = 0; i < size * size; i++) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "oc"; b.dataset.i = i;
+      const c = colorOf(i);
+      if (c) b.style.background = c;
+      grid.append(b);
+    }
+  }
+  // 2×2 から始めて、2問ごとに1列ずつ増やす（最大 7×7）。明るさの差は少しずつ小さく
+  function board() {
+    const size = Math.min(7, 2 + Math.floor(found / 2)), d = Math.max(5, 24 - found * 1.4);
+    const h = rand(360), s = 55 + rand(30), l = 40 + rand(18), l2 = l + (rand(2) ? d : -d);
+    odd = rand(size * size);
+    paint(size, i => `hsl(${h},${s}%,${i === odd ? l2 : l}%)`);
+  }
+  function tick() {
+    const left = LEN - (performance.now() - t0) / 1000 - pen;
+    if (left <= 0) { tm.textContent = "0.0"; g.finish(found); return; }
+    tm.textContent = left.toFixed(1); tm.classList.toggle("alert", left <= 5);
+  }
+  const g = solo("odd", {
+    fmt: v => v + "個",
+    comment: v => v >= 25 ? "神の目！" : v >= 18 ? "すごい！" : v >= 12 ? "いい目をしてる！" : v >= 6 ? "まずまず" : "目が疲れてる…？",
+    reset() { found = 0; pen = 0; odd = -1; sc.textContent = "0"; tm.textContent = LEN.toFixed(1); tm.classList.remove("alert"); paint(2, () => ""); },
+    start() { t0 = performance.now(); board(); iv = setInterval(tick, 50); },
+    stop() { clearInterval(iv); iv = 0; }
+  });
+  onTap(grid, ".oc", b => {
+    if (g.state !== "run") return;
+    if (+b.dataset.i === odd) {
+      found++; sc.textContent = found;
+      Snd.beep(660 + Math.min(found, 30) * 20, .06, .08, "triangle"); buzz(15);
+      board();
+    } else {
+      pen++; replay(tm, "pen");
+      Snd.beep(170, .14, .1, "sawtooth"); buzz(80);
+      tick();
+    }
+  });
+}
+
+/* ================= 色と文字 ================= */
+{
+  const word = $("iroWord"), q = $("iroQ"), tm = $("iroTime"), sc = $("iroScore"), LEN = 30;
+  // 赤と緑は見分けにくい人がいるので、赤・青・黄・白の4色にする
+  const INK = [["赤", "#ff453a"], ["青", "#2f8fff"], ["黄", "#ffd60a"], ["白", "#f4f1ea"]];
+  let t0 = 0, iv = 0, ok = 0, pen = 0, ink = -1, prev = "";
+  function ask() {
+    let w, c;
+    do { c = rand(4); w = rand(100) < 75 ? (c + 1 + rand(3)) % 4 : c; } while (`${w}-${c}` === prev);  // 4回に3回は、字と色がちがう
+    prev = `${w}-${c}`; ink = c;
+    word.textContent = INK[w][0]; word.style.color = INK[c][1];
+  }
+  function tick() {
+    const left = LEN - (performance.now() - t0) / 1000 - pen;
+    if (left <= 0) { tm.textContent = "0.0"; g.finish(ok); return; }
+    tm.textContent = left.toFixed(1); tm.classList.toggle("alert", left <= 5);
+  }
+  const g = solo("iro", {
+    fmt: v => v + "問",
+    comment: v => v >= 30 ? "脳トレ王！" : v >= 22 ? "すごい！" : v >= 15 ? "なかなか！" : v >= 8 ? "まずまず" : "字にだまされてる…",
+    reset() { ok = 0; pen = 0; ink = -1; prev = ""; sc.textContent = "0"; tm.textContent = LEN.toFixed(1); tm.classList.remove("alert"); word.textContent = "？"; word.style.color = ""; },
+    start() { t0 = performance.now(); ask(); iv = setInterval(tick, 50); },
+    stop() { clearInterval(iv); iv = 0; }
+  });
+  onTap($("iroBtns"), "button", b => {
+    if (g.state !== "run") return;
+    if (+b.dataset.c === ink) {
+      ok++; sc.textContent = ok; replay(q, "okf");
+      Snd.beep(880, .06, .08, "triangle"); buzz(15);
+    } else {
+      pen++; replay(q, "ngf"); replay(tm, "pen");
+      Snd.beep(170, .14, .1, "sawtooth"); buzz(80);
+      tick();
+      if (g.state !== "run") return;
+    }
+    ask();
+  });
+}
+
+/* ================= もぐらたたき ================= */
+{
+  const grid = $("moleGrid"), tm = $("moleTime"), sc = $("moleScore"), LEN = 30, PTS = { mole: 1, gold: 3, bomb: -3 };
+  const holes = [], st = [];
+  for (let i = 0; i < 9; i++) {
+    const h = document.createElement("button");
+    h.type = "button"; h.className = "hole"; h.dataset.i = i; h.setAttribute("aria-label", `穴${i + 1}`);
+    h.innerHTML = '<span class="pit"><i></i></span><em></em>';
+    holes.push(h); st.push({ kind: "", until: 0 }); grid.append(h);
+  }
+  let t0 = 0, iv = 0, score = 0, nextAt = 0;
+  function tick() {
+    const now = performance.now(), el = (now - t0) / 1000, left = LEN - el;
+    if (left <= 0) { tm.textContent = "0.0"; g.finish(score); return; }
+    tm.textContent = left.toFixed(1); tm.classList.toggle("alert", left <= 5);
+    // 時間切れのもぐらは引っこめる（引っこんだ穴は0.2秒休ませる）
+    st.forEach((s, i) => { if (s.kind && now >= s.until) { s.kind = ""; s.until = now + 200; holes[i].classList.remove("up"); } });
+    if (now < nextAt) return;
+    const p = el / LEN, free = [];
+    st.forEach((s, i) => { if (!s.kind && now >= s.until) free.push(i); });
+    if (free.length) {
+      const i = free[rand(free.length)], r = rand(100);
+      const kind = el > 3 && r < 15 ? "bomb" : r >= 91 ? "gold" : "mole";
+      st[i].kind = kind;
+      st[i].until = now + (kind === "gold" ? 700 - 150 * p : kind === "bomb" ? 1300 : 1100 - 450 * p);
+      holes[i].className = "hole up " + kind;
+    }
+    nextAt = now + 750 - 400 * p + rand(200);  // 後半ほど速く、たくさん出る
+  }
+  const g = solo("mole", {
+    fmt: v => v + "点",
+    comment: v => v >= 45 ? "もぐら名人！" : v >= 35 ? "すごい！" : v >= 25 ? "なかなか！" : v >= 15 ? "まずまず" : "もぐらの勝ち…",
+    reset() { score = 0; sc.textContent = "0"; tm.textContent = LEN.toFixed(1); tm.classList.remove("alert"); holes.forEach((h, i) => { h.className = "hole"; st[i].kind = ""; st[i].until = 0; }); },
+    start() { t0 = performance.now(); nextAt = t0 + 300; iv = setInterval(tick, 30); },
+    stop() { clearInterval(iv); iv = 0; st.forEach((s, i) => { s.kind = ""; holes[i].classList.remove("up"); }); }  // 時間切れのときは全部引っこめる
+  });
+  onTap(grid, ".hole", h => {
+    const i = +h.dataset.i, k = st[i].kind;
+    if (g.state !== "run" || !k) return;
+    const pts = PTS[k];
+    score = Math.max(0, score + pts); sc.textContent = score;
+    st[i].kind = ""; st[i].until = performance.now() + 300;
+    h.querySelector("em").textContent = pts > 0 ? `+${pts}` : `−${-pts}`;
+    h.className = "hole hit " + k;
+    if (k === "bomb") { Snd.buzzer(); buzz(200); }
+    else if (k === "gold") { Snd.ding(); buzz(40); }
+    else { Snd.noise(900, .05, .5); Snd.beep(1000, .05, .06, "triangle"); buzz(20); }
+  });
+}
+
+/* ================= 神経衰弱 ================= */
+{
+  const grid = $("pairGrid"), tm = $("pairTime"), tr = $("pairTurns");
+  const FACE = [["福", "#d8352a"], ["鯛", "#c25e00"], ["寿", "#9a7400"], ["松", "#1e8a3c"], ["竹", "#00838f"], ["鶴", "#1f5fbf"], ["梅", "#7b3fc4"], ["亀", "#111318"]];
+  const cards = [];
+  for (let i = 0; i < 16; i++) {
+    const c = document.createElement("button");
+    c.type = "button"; c.className = "pcard"; c.setAttribute("aria-label", "カード");
+    c.innerHTML = "<i></i><b></b>";
+    cards.push(c); grid.append(c);
+  }
+  let open = [], got = 0, turns = 0, t0 = 0, iv = 0, back = 0;
+  function shut() { clearTimeout(back); back = 0; open.forEach(c => c.classList.remove("open")); open = []; }
+  const g = solo("pair", {
+    lower: true,
+    fmt: v => (v / 10).toFixed(1) + "秒",  // 記録は 1/10秒単位の整数
+    comment: v => v < 250 ? "記憶の天才！" : v < 350 ? "すごい！" : v < 500 ? "なかなか！" : v < 700 ? "まずまず" : "のんびり派…",
+    reset() { shut(); got = 0; turns = 0; tm.textContent = "0.0"; tr.textContent = "0"; cards.forEach(c => { c.className = "pcard"; c.setAttribute("aria-label", "カード"); }); },
+    start() {
+      // 字は始まるときに配る（前の回のカードが裏返る途中で、次の字が見えないように）
+      const d = shuffle([0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7]);
+      cards.forEach((c, i) => { const b = c.querySelector("b"); c.dataset.f = d[i]; b.textContent = FACE[d[i]][0]; b.style.color = FACE[d[i]][1]; });
+      t0 = performance.now();
+      iv = setInterval(() => { tm.textContent = ((performance.now() - t0) / 1000).toFixed(1); }, 100);
+    },
+    stop() { clearInterval(iv); iv = 0; clearTimeout(back); back = 0; }
+  });
+  onTap(grid, ".pcard", c => {
+    if (g.state !== "run" || c.classList.contains("open")) return;
+    if (open.length === 2) shut();  // ちがう2枚が表のままなら、すぐ裏にもどして続ける
+    c.classList.add("open"); open.push(c);
+    c.setAttribute("aria-label", FACE[c.dataset.f][0]);
+    Snd.beep(760, .03, .05, "triangle");
+    if (open.length < 2) return;
+    turns++; tr.textContent = turns;
+    const [a, b] = open;
+    if (a.dataset.f !== b.dataset.f) { back = setTimeout(shut, 900); return; }
+    a.classList.add("got"); b.classList.add("got"); open = []; got++;
+    Snd.ding(); buzz(30);
+    if (got < 8) return;
+    const v = Math.round((performance.now() - t0) / 100);
+    tm.textContent = (v / 10).toFixed(1);
+    g.finish(v);
+  });
+}
+
+/* ================= 順番おぼえ ================= */
+{
+  const pads = [...$("seqPad").querySelectorAll(".sp")], lv = $("seqLevel"), nowEl = $("seqNow"), TONE = [523.25, 659.25, 783.99, 1046.5];
+  let seq = [], pos = 0, phase = "", timers = [];
+  const later = (f, ms) => { timers.push(setTimeout(f, ms)); };
+  function light(i, ms) { pads[i].classList.add("lit"); Snd.bell(TONE[i]); later(() => pads[i].classList.remove("lit"), ms); }
+  function clearAll() { timers.forEach(clearTimeout); timers = []; pads.forEach(p => p.classList.remove("lit")); }
+  // 1つ増やして、最初から光らせる。長くなるほど少し速く
+  function round() {
+    seq.push(rand(4)); pos = 0; lv.textContent = seq.length;
+    phase = "show"; nowEl.textContent = "見て";
+    const on = Math.max(250, 520 - seq.length * 20), step = on + Math.max(110, 200 - seq.length * 6);
+    seq.forEach((k, j) => later(() => light(k, on), 450 + j * step));
+    later(() => { phase = "input"; nowEl.textContent = "タッチ"; }, 450 + (seq.length - 1) * step + on);
+  }
+  const g = solo("seq", {
+    noDing: true,
+    fmt: v => `レベル${v}`,
+    comment: v => v >= 15 ? "超記憶力！" : v >= 10 ? "すごい！" : v >= 7 ? "なかなか！" : v >= 4 ? "まずまず" : "もう一回いってみよう",
+    reset() { clearAll(); seq = []; pos = 0; phase = ""; lv.textContent = "0"; nowEl.textContent = "—"; },
+    start() { round(); },
+    stop() { clearAll(); phase = ""; }
+  });
+  onTap($("seqPad"), ".sp", b => {
+    if (g.state !== "run" || phase !== "input") return;
+    const i = +b.dataset.i;
+    if (i !== seq[pos]) { phase = ""; nowEl.textContent = "×"; Snd.buzzer(); buzz(200); g.finish(seq.length - 1); return; }
+    light(i, 200);
+    pos++;
+    if (pos === seq.length) { phase = "wait"; nowEl.textContent = "OK!"; later(round, 900); }
+  });
 }
 
 /* ================= 2027年のおみくじ ================= */
