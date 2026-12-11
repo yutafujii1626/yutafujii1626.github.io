@@ -400,6 +400,91 @@ h1{font:400 clamp(26px,7vw,36px)/1.12 var(--dela);letter-spacing:-.01em;margin:1
 .sp:nth-child(4){border-bottom-right-radius:62%}
 .sp.lit{opacity:1;box-shadow:0 0 0 4px #fff,0 0 44px var(--c);transform:scale(.97)}
 
+/* 暗算ダッシュ（問題の枠と4択ボタンは「色と文字」と同じ .iroq / .irobtns） */
+.calcq b{font-size:clamp(52px,16vw,84px);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* 後出しじゃんけん */
+.janq b{font:400 clamp(84px,26vw,128px)/1.1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.order{padding:10px 22px;border-radius:999px;font:400 clamp(26px,8vw,36px)/1 var(--dela);font-style:normal}
+.order.win{background:var(--D);color:#04210d}
+.order.lose{background:var(--A);color:#fff}
+.order.draw{background:var(--C);color:#1a1400}
+.janbtns{grid-template-columns:repeat(3,minmax(0,1fr))}
+.janbtns button{display:grid;place-items:center;align-content:center;gap:6px;min-height:104px;font:900 16px/1 system-ui,sans-serif}
+.janbtns i{font:400 44px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-style:normal}
+
+/* 10をつくれ */
+.tengrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tc{aspect-ratio:1;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--panel2);font:400 clamp(30px,10vw,46px)/1 var(--dela);touch-action:none;user-select:none;-webkit-user-select:none}
+.tc.sel{background:var(--C);border-color:transparent;color:#1a1400}
+.tc.ng{animation:ng .35s ease-out}
+.tc.pop{animation:pop .25s ease-out}
+
+/* 瞬間カウント */
+.flashbox{position:relative;width:min(100%,36svh);aspect-ratio:1;margin:0 auto;border-radius:18px;background:#0f1320;border:1px solid var(--line)}
+.fdot{position:absolute;width:10%;aspect-ratio:1;border-radius:50%;background:var(--c);transform:translate(-50%,-50%)}
+.flashbox.hide .fdot{visibility:hidden}
+.flashmsg{min-height:1.6em;margin:8px 0 0;text-align:center;font-weight:900;font-size:16px}
+#flashBtns.wait button{opacity:.35}
+#flashBtns button.right{background:var(--D);border-color:transparent;color:#04210d}
+#flashBtns button.wrong{background:var(--A);border-color:transparent;color:#fff}
+
+/* 矢印フリック */
+.flickpad{--ac:var(--B);display:grid;place-items:center;align-content:center;gap:6px;width:min(100%,52svh);aspect-ratio:1;margin:0 auto;border-radius:22px;background:#0f1320;border:1px solid var(--line);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+.flickpad.rev{--ac:var(--A)}
+.flickpad svg{width:58%;aspect-ratio:1;fill:var(--ac);transform:rotate(var(--r,0deg))}
+.flickpad b{font:400 clamp(24px,7.5vw,34px)/1 var(--dela);color:var(--ac)}
+.flickpad.okf{animation:okf .35s ease-out}
+.flickpad.ngf{animation:ngf .45s ease-out}
+
+/* 積み上げタワー */
+.towerbox{position:relative;height:min(56svh,440px);overflow:hidden;border-radius:18px;background:linear-gradient(#0b1430,#1d2233);border:1px solid var(--line);touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.towerworld{position:absolute;inset:0;transition:transform .3s ease-out}
+.tb{position:absolute;height:26px;border-radius:5px;box-shadow:inset 0 -4px 0 #0003,inset 0 3px 0 #fff4}
+.tb.pf{animation:okf .45s ease-out}
+.tb.fall{animation:tfall .7s ease-in forwards}
+
+/* 目押しスロット */
+.slotwin{--sh:clamp(58px,9.5svh,80px);position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px;border-radius:18px;background:#0f1320;border:1px solid var(--line)}
+.reel{height:calc(var(--sh) * 3);overflow:hidden;border-radius:12px;background:#fbf8f1;box-shadow:inset 0 16px 14px -10px #0007,inset 0 -16px 14px -10px #0007}
+.reel.hit{background:#fff1a8}
+.strip{will-change:transform}
+.reel.settle .strip{transition:transform .15s ease-out}
+.strip b{display:grid;place-items:center;height:var(--sh);font:400 calc(var(--sh) * .6)/1 var(--dela)}
+.slotwin::after{content:"";position:absolute;left:3px;right:3px;top:calc(8px + var(--sh));height:var(--sh);border:3px solid var(--C);border-radius:10px;pointer-events:none}
+.slotmsg{min-height:1.6em;margin:8px 0 0;text-align:center;font-weight:900;font-size:16px}
+.slotbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.slotbtns button{min-height:64px;border:1px solid var(--line);border-radius:16px;background:var(--panel2);color:var(--sub);font-weight:900;font-size:17px;touch-action:none;user-select:none;-webkit-user-select:none}
+.slotbtns button.on{background:var(--A);border-color:transparent;color:#fff}
+.slotbtns button.on:active{transform:scale(.97)}
+
+/* 風船ぴったり（大きさは width で変える。点線の太さが変わらないように） */
+.balbox{position:relative;width:min(100%,50svh);aspect-ratio:1;margin:0 auto;overflow:hidden;border-radius:22px;background:radial-gradient(circle at 50% 44%,#1d2233,#0f1320 72%);border:1px solid var(--line);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer}
+.balloon,.baltgt{position:absolute;left:50%;top:44%;width:calc(84% * var(--s,.5));aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.balloon{background:radial-gradient(circle at 34% 30%,#ffffffb3 0 5%,transparent 16%),radial-gradient(circle at 50% 50%,#ff5f73,#d6223f 72%)}
+.balloon::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:80px;background:#ffffff70}
+.balloon.pop{animation:balpop .22s ease-out forwards}
+.baltgt{z-index:2;border:3px dashed #fffc}
+.balmsg{position:absolute;left:0;right:0;bottom:10px;z-index:3;margin:0;text-align:center;font-weight:900;font-size:16px;pointer-events:none;text-shadow:0 1px 6px #000}
+
+/* スライドパズル */
+.slidebox{position:relative;width:min(100%,50svh);aspect-ratio:1;margin:0 auto;border-radius:18px;background:#0f1320;border:1px solid var(--line)}
+.st{position:absolute;left:calc(var(--x) * 100% / 3);top:calc(var(--y) * 100% / 3);width:calc(100% / 3);height:calc(100% / 3);padding:5px;border:0;background:none;transition:left .09s ease-out,top .09s ease-out;touch-action:none;user-select:none;-webkit-user-select:none}
+.st span{display:grid;place-items:center;width:100%;height:100%;border-radius:14px;background:var(--panel2);border:1px solid var(--line);font:400 clamp(34px,11vw,52px)/1 var(--dela);box-shadow:inset 0 -5px 0 #0004}
+.st.ok span{box-shadow:inset 0 0 0 3px var(--D),inset 0 -5px 0 #0004}
+.st span.ng{animation:ng .35s ease-out}
+
+/* プレゼントキャッチ */
+.catchbox{--iw:44px;position:relative;height:min(56svh,440px);overflow:hidden;border-radius:18px;background:linear-gradient(#0b1430,#1d2233);border:1px solid var(--line);touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.basket{position:absolute;left:37%;bottom:14px;z-index:2;width:26%;height:30px;border-radius:4px 4px 16px 16px;background:repeating-linear-gradient(90deg,#c98a4b 0 8px,#a86c33 8px 16px);box-shadow:inset 0 4px 0 #e0a868}
+.basket.bump{animation:bump .2s ease-out}
+.ci{position:absolute;left:0;top:0;width:var(--iw);height:var(--iw);will-change:transform}
+.ci.gift{border-radius:6px;background:linear-gradient(90deg,transparent 42%,#ffd60a 42% 58%,transparent 58%),linear-gradient(transparent 36%,#ffd60a 36% 52%,transparent 52%),var(--g,var(--A))}
+.ci.star{background:var(--C);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.ci.bomb{border-radius:50%;background:linear-gradient(45deg,transparent 40%,#fff 40% 60%,transparent 60%) center/58% 58% no-repeat,linear-gradient(-45deg,transparent 40%,#fff 40% 60%,transparent 60%) center/58% 58% no-repeat,var(--A)}
+.cf{position:absolute;z-index:3;font:400 26px/1 var(--dela);font-style:normal;color:var(--C);pointer-events:none;animation:float .6s ease-out forwards;text-shadow:0 2px 8px #000c}
+.cf.minus{color:#ff8a80}
+
 @keyframes flash{from{opacity:.6}to{opacity:0}}
 @keyframes shake{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
 @keyframes breathe{0%,100%{opacity:.45}50%{opacity:1}}
@@ -413,7 +498,9 @@ h1{font:400 clamp(26px,7vw,36px)/1.12 var(--dela);letter-spacing:-.01em;margin:1
 @keyframes okf{0%{box-shadow:0 0 0 4px var(--D)}100%{box-shadow:0 0 0 0 transparent}}
 @keyframes ngf{0%{box-shadow:0 0 0 4px var(--A);transform:translateX(-6px)}30%{transform:translateX(6px)}60%{transform:translateX(-3px)}100%{box-shadow:0 0 0 0 transparent;transform:none}}
 @keyframes float{0%{opacity:1;transform:translateY(8px) scale(.8)}30%{opacity:1;transform:translateY(0) scale(1.15)}100%{opacity:0;transform:translateY(-14px)}}
-@media(prefers-reduced-motion:reduce){.glow::after,.bc.win,.clock.hide,.kujibox.shake .kbox{animation:none}.glow.rain,.fx{animation-duration:24s}.pcard i,.pcard b{transition:none}}
+@keyframes tfall{to{transform:translateY(260px) rotate(18deg);opacity:0}}
+@keyframes balpop{to{transform:translate(-50%,-50%) scale(1.3);opacity:0}}
+@media(prefers-reduced-motion:reduce){.glow::after,.bc.win,.clock.hide,.kujibox.shake .kbox{animation:none}.glow.rain,.fx{animation-duration:24s}.pcard i,.pcard b,.towerworld,.st{transition:none}}
 @media(max-width:360px){.line{grid-template-columns:minmax(0,1fr)}}
 @media(max-height:620px){#v-pen .cue{display:none}}
 </style>
@@ -438,16 +525,28 @@ h1{font:400 clamp(26px,7vw,36px)/1.12 var(--dela);letter-spacing:-.01em;margin:1
       <a class="game" href="#draw"><b style="--c:var(--A)">絵</b><span><strong>お絵かき当て</strong><small>60秒で絵を描いて、卓のみんなに当ててもらおう</small></span></a>
       <a class="game" href="#koko"><b style="--c:var(--B)">古</b><span><strong>古今東西</strong><small>手拍子のリズムに合わせて、お題に合う言葉を言おう</small></span></a>
       <a class="game" href="#spin"><b style="--c:var(--C);--t:#1a1400">指</b><span><strong>指名ルーレット</strong><small>スマホを卓の真ん中に置いて、話す人を決めよう</small></span></a>
-      <p class="menuhead">ひとりで挑戦</p>
+      <p class="menuhead">ひとりで挑戦：反射・スピード</p>
       <a class="game" href="#stop"><b style="--c:var(--D);--t:#04210d">10</b><span><strong>10秒ぴったりストップ</strong><small>時計が消えたら、体内時計で10秒をねらおう</small></span></a>
       <a class="game" href="#tap"><b style="--c:var(--F);--t:#2a1600">連</b><span><strong>連打チャレンジ</strong><small>10秒で何回タップできる？卓の合計で勝負</small></span></a>
       <a class="game" href="#react"><b style="--c:var(--E)">反</b><span><strong>反射神経テスト</strong><small>画面が緑になった瞬間にタップしよう</small></span></a>
       <a class="game" href="#num"><b style="--c:var(--B)">数</b><span><strong>数字タッチ</strong><small>1から25まで順番にタッチ。タイムで勝負</small></span></a>
+      <a class="game" href="#mole"><b style="--c:#8a5a32">叩</b><span><strong>もぐらたたき</strong><small>30秒で何点とれる？金色のもぐらは3点</small></span></a>
+      <a class="game" href="#flick"><b style="--c:var(--B)">矢</b><span><strong>矢印フリック</strong><small>矢印の向きに指ではらう。「ぎゃく！」のときは反対に</small></span></a>
+      <a class="game" href="#catch"><b style="--c:var(--F);--t:#2a1600">受</b><span><strong>プレゼントキャッチ</strong><small>カゴを動かして、落ちてくるプレゼントを受け止めよう</small></span></a>
+      <a class="game" href="#tower"><b style="--c:var(--D);--t:#04210d">積</b><span><strong>積み上げタワー</strong><small>動くブロックをタップで落として、高く積み上げよう</small></span></a>
+      <a class="game" href="#slot"><b style="--c:var(--A)">揃</b><span><strong>目押しスロット</strong><small>リールを止めて、まん中の列に同じ絵柄をそろえよう</small></span></a>
+      <a class="game" href="#balloon"><b style="--c:var(--E)">風</b><span><strong>風船ぴったり</strong><small>押して風船をふくらませ、点線の丸にぴったり合わせよう</small></span></a>
+      <p class="menuhead">ひとりで挑戦：頭の体操</p>
       <a class="game" href="#odd"><b style="--c:var(--E)">色</b><span><strong>色ちがい探し</strong><small>1つだけ色がちがうマスを、30秒で何個見つけられる？</small></span></a>
       <a class="game" href="#iro"><b style="--c:var(--C);--t:#1a1400">字</b><span><strong>色と文字</strong><small>字にだまされずに、文字の色を答えよう</small></span></a>
-      <a class="game" href="#mole"><b style="--c:#8a5a32">叩</b><span><strong>もぐらたたき</strong><small>30秒で何点とれる？金色のもぐらは3点</small></span></a>
       <a class="game" href="#pair"><b style="--c:var(--A)">札</b><span><strong>神経衰弱</strong><small>16枚のカードから、同じ字の2枚をそろえよう</small></span></a>
       <a class="game" href="#seq"><b class="rain">順</b><span><strong>順番おぼえ</strong><small>光った順番を覚えて、同じ順にタッチ</small></span></a>
+      <a class="game" href="#calc"><b style="--c:var(--D);--t:#04210d">計</b><span><strong>暗算ダッシュ</strong><small>計算の答えを4択でえらぶ。30秒で何問とける？</small></span></a>
+      <a class="game" href="#jan"><b style="--c:var(--F);--t:#2a1600">拳</b><span><strong>後出しじゃんけん</strong><small>言われたとおりに、勝つ・負ける・あいこの手を出そう</small></span></a>
+      <a class="game" href="#ten"><b style="--c:var(--B)">十</b><span><strong>10をつくれ</strong><small>足して10になる2つの数を、30秒で何組見つけられる？</small></span></a>
+      <a class="game" href="#flash"><b style="--c:var(--C);--t:#1a1400">瞬</b><span><strong>瞬間カウント</strong><small>一瞬だけ出る丸の数を当てよう</small></span></a>
+      <a class="game" href="#slide"><b style="--c:var(--A)">並</b><span><strong>スライドパズル</strong><small>タイルをすべらせて、1〜8の順に並べよう</small></span></a>
+      <p class="menuhead">運だめし</p>
       <a class="game" href="#kuji"><b class="paper">吉</b><span><strong>2027年のおみくじ</strong><small>来年の運勢を占おう。1人1回</small></span></a>
       <p class="menuhead">司会用</p>
       <a class="game" href="#cheer"><b style="--c:var(--A)">声</b><span><strong>歓声メーター</strong><small>卓ごとの歓声の大きさを、スマホのマイクで測ります</small></span></a>
@@ -1021,6 +1120,271 @@ h1{font:400 clamp(26px,7vw,36px)/1.12 var(--dela);letter-spacing:-.01em;margin:1
   </div>
 </section>
 
+<!-- ================= 矢印フリック ================= -->
+<section class="view" id="v-flick">
+  <div class="wrap">
+    <div class="top"><a class="backlink" href="#">‹ メニュー</a></div>
+    <h1>矢印フリック</h1>
+    <p class="cue">矢印の向きに指ではらおう。でも「ぎゃく！」のときは反対向きに！</p>
+    <div class="gbox">
+      <div class="ghead"><div><span>のこり</span><b id="flickTime">30.0</b></div><div><span>正解</span><b id="flickScore">0</b></div></div>
+      <div class="garea">
+        <div class="flickpad" id="flickPad" aria-label="ここを指ではらう"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6 92 50H65v44H35V50H8Z"/></svg><b id="flickLabel">そのまま</b></div>
+        <button class="gover" id="flickOver" type="button"><b></b><span></span></button>
+      </div>
+    </div>
+    <p class="tries" id="flickBest"></p>
+    <section class="how">
+      <h2>遊び方</h2>
+      <ol>
+        <li><p>3・2・1のあと、大きな矢印が出ます。</p></li>
+        <li><p>青い矢印で「そのまま」のときは、矢印の向きに画面を指ではらいます（フリック）。</p></li>
+        <li><p>赤い矢印で「ぎゃく！」のときは、矢印と反対の向きにはらいます。</p></li>
+        <li><p>30秒で正解した数が結果です。</p></li>
+      </ol>
+      <div class="tips"><div>まちがえると、のこり時間が1秒へります。</div><div>パソコンでは、キーボードの矢印キーでも遊べます。</div><div>結果を卓で見せ合って、一番の人を決めよう。</div></div>
+    </section>
+  </div>
+</section>
+
+<!-- ================= プレゼントキャッチ ================= -->
+<section class="view" id="v-catch">
+  <div class="wrap">
+    <div class="top"><a class="backlink" href="#">‹ メニュー</a></div>
+    <h1>プレゼントキャッチ</h1>
+    <p class="cue">指でカゴを左右に動かして、落ちてくるプレゼントを受け止めよう。</p>
+    <div class="gbox">
+      <div class="ghead"><div><span>のこり</span><b id="catchTime">30.0</b></div><div><span>点数</span><b id="catchScore">0</b></div></div>
+      <div class="garea">
+        <div class="catchbox" id="catchBox" aria-label="指でなぞってカゴを動かす"><i class="basket" id="catchBasket"></i></div>
+        <button class="gover" id="catchOver" type="button"><b></b><span></span></button>
+      </div>
+    </div>
+    <p class="tries" id="catchBest"></p>
+    <section class="how">
+      <h2>遊び方</h2>
+      <ol>
+        <li><p>3・2・1のあと、上からプレゼントが落ちてきます。</p></li>
+        <li><p>画面を指でなぞると、カゴが指の位置に動きます。</p></li>
+        <li><p>プレゼントは1点、黄色い星は3点。赤い「×」を受けると3点へります。</p></li>
+        <li><p>30秒の合計点が結果です。後半ほど速く、たくさん落ちてきます。</p></li>
+      </ol>
+      <div class="tips"><div>パソコンでは、キーボードの左右の矢印キーでもカゴを動かせます。</div><div>結果を卓で見せ合って、一番の人を決めよう。</div></div>
+    </section>
+  </div>
+</section>
+
+<!-- ================= 積み上げタワー ================= -->
+<section class="view" id="v-tower">
+  <div class="wrap">
+    <div class="top"><a class="backlink" href="#">‹ メニュー</a></div>
+    <h1>積み上げタワー</h1>
+    <p class="cue">左右に動くブロックを、タップで落として積み上げよう。何段まで積める？</p>
+    <div class="gbox">
+      <div class="ghead"><div><span>段</span><b id="towerLevel">0</b></div><div><span>ぴったり</span><b id="towerPerfect">0</b></div></div>
+      <div class="garea">
+        <div class="towerbox" id="towerBox" aria-label="タップでブロックを落とす"><div class="towerworld" id="towerWorld"></div></div>
+        <button class="gover" id="towerOver" type="button"><b></b><span></span></button>
+      </div>
+    </div>
+    <p class="tries" id="towerBest"></p>
+    <section class="how">
+      <h2>遊び方</h2>
+      <ol>
+        <li><p>3・2・1のあと、ブロックが左右に動きます。</p></li>
+        <li><p>下のブロックの真上に来たときに、画面のどこかをタップして落とします。</p></li>
+        <li><p>はみ出た部分は切り落とされて、次のブロックはその分小さくなります。ぴったり重なると、小さくなりません。</p></li>
+        <li><p>下のブロックに乗らなかったら終わりです。積めた段の数が結果です。</p></li>
+      </ol>
+      <div class="tips"><div>高くなるほど、ブロックが速く動きます。</div><div>パソコンでは、スペースキーでも落とせます。</div><div>結果を卓で見せ合って、一番の人を決めよう。</div></div>
+    </section>
+  </div>
+</section>
+
+<!-- ================= 目押しスロット ================= -->
+<section class="view" id="v-slot">
+  <div class="wrap">
+    <div class="top"><a class="backlink" href="#">‹ メニュー</a></div>
+    <h1>目押しスロット</h1>
+    <p class="cue">回るリールを1つずつ止めて、まん中の列に同じ絵柄をそろえよう。5回勝負！</p>
+    <div class="gbox">
+      <div class="ghead"><div><span>回数</span><b id="slotRound">1/5</b></div><div><span>点数</span><b id="slotScore">0</b></div></div>
+      <div class="garea">
+        <div class="slotwin" id="slotWin"><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div></div>
+        <p class="slotmsg" id="slotMsg"></p>
+        <div class="slotbtns" id="slotBtns"><button type="button" data-r="0">ストップ</button><button type="button" data-r="1">ストップ</button><button type="button" data-r="2">ストップ</button></div>
+        <button class="gover" id="slotOver" type="button"><b></b><span></span></button>
+      </div>
+    </div>
+    <p class="tries" id="slotBest"></p>
+    <section class="how">
+      <h2>遊び方</h2>
+      <ol>
+        <li><p>3・2・1のあと、3つのリールが回りだします。</p></li>
+        <li><p>下の「ストップ」ボタンで、リールを1つずつ止めます。止める順番は自由です。</p></li>
+        <li><p>まん中の列（黄色のわく）にそろった絵柄で点数が入ります。「7」が3つで50点、「★」が3つで30点、ほかの絵柄が3つで20点、どれか2つで5点です。</p></li>
+        <li><p>5回の合計点が結果です。回を追うごとに、リールが速くなります。</p></li>
+      </ol>
+      <div class="tips"><div>絵柄が流れるリズムを見て、ねらう絵柄が来る少し前に押すのがコツです。</div><div>結果を卓で見せ合って、一番の人を決めよう。</div></div>
+    </section>
+  </div>
+</section>
+
+<!-- ================= 風船ぴったり ================= -->
+<section class="view" id="v-balloon">
+  <div class="wrap">
+    <div class="top"><a class="backlink" href="#">‹ メニュー</a></div>
+    <h1>風船ぴったり</h1>
+    <p class="cue">押しているあいだ風船がふくらむよ。点線の丸と同じ大きさで指をはなそう。</p>
+    <div class="gbox">
+      <div class="ghead"><div><span>回数</span><b id="balRound">1/5</b></div><div><span>点数</span><b id="balScore">0</b></div></div>
+      <div class="garea">
+        <div class="balbox" id="balBox" aria-label="押しているあいだ風船がふくらむ"><i class="balloon" id="balBall"></i><i class="baltgt" id="balTarget"></i><p class="balmsg" id="balMsg"></p></div>
+        <button class="gover" id="balloonOver" type="button"><b></b><span></span></button>
+      </div>
+    </div>
+    <p class="tries" id="balloonBest"></p>
+    <section class="how">
+      <h2>遊び方</h2>
+      <ol>
+        <li><p>3・2・1のあと、点線の丸が出ます。</p></li>
+        <li><p>画面を押しているあいだ、風船がふくらみます。点線の丸と同じ大きさになったところで、指をはなします。</p></li>
+        <li><p>大きさが近いほど高得点です（1回100点まで）。ふくらませすぎると割れて0点です。</p></li>
+        <li><p>5回の合計点が結果です。ふくらむ速さは毎回ちがいます。</p></li>
+      </ol>
+      <div class="tips"><div>パソコンでは、スペースキーを押しているあいだもふくらみます。</div><div>結果を卓で見せ合って、一番の人を決めよう。</div></div>
+    </section>
+  </div>
+</section>
+
+<!-- ================= 暗算ダッシュ ================= -->
+<section class="view" id="v-calc">
+  <div class="wrap">
+    <div class="top"><a class="backlink" href="#">‹ メニュー</a></div>
+    <h1>暗算ダッシュ</h1>
+    <p class="cue">計算の答えを4つの中からえらぼう。30秒で何問とける？</p>
+    <div class="gbox">
+      <div class="ghead"><div><span>のこり</span><b id="calcTime">30.0</b></div><div><span>正解</span><b id="calcScore">0</b></div></div>
+      <div class="garea">
+        <div class="iroq calcq" id="calcQ"><small>答えはどれ？</small><b id="calcExpr">？</b></div>
+        <div class="irobtns" id="calcBtns"><button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button></div>
+        <button class="gover" id="calcOver" type="button"><b></b><span></span></button>
+      </div>
+    </div>
+    <p class="tries" id="calcBest"></p>
+    <section class="how">
+      <h2>遊び方</h2>
+      <ol>
+        <li><p>3・2・1のあと、計算の問題が出ます。</p></li>
+        <li><p>答えを下の4つからえらびます。正解するほど、問題がむずかしくなります（足し算 → 引き算 → かけ算 → 2けた同士）。</p></li>
+        <li><p>30秒で正解した数が結果です。</p></li>
+      </ol>
+      <div class="tips"><div>まちがえると、のこり時間が1秒へります。</div><div>結果を卓で見せ合って、一番の人を決めよう。</div></div>
+    </section>
+  </div>
+</section>
+
+<!-- ================= 後出しじゃんけん ================= -->
+<section class="view" id="v-jan">
+  <div class="wrap">
+    <div class="top"><a class="backlink" href="#">‹ メニュー</a></div>
+    <h1>後出しじゃんけん</h1>
+    <p class="cue">相手の手を見て、言われたとおりに「勝つ・負ける・あいこ」の手を出そう。</p>
+    <div class="gbox">
+      <div class="ghead"><div><span>のこり</span><b id="janTime">30.0</b></div><div><span>正解</span><b id="janScore">0</b></div></div>
+      <div class="garea">
+        <div class="iroq janq" id="janQ"><small>相手の手</small><b id="janHand" role="img" aria-label="相手の手">✊</b><em class="order win" id="janOrder">勝って！</em></div>
+        <div class="irobtns janbtns" id="janBtns"><button type="button" data-h="0"><i>✊</i>グー</button><button type="button" data-h="1"><i>✌️</i>チョキ</button><button type="button" data-h="2"><i>✋</i>パー</button></div>
+        <button class="gover" id="janOver" type="button"><b></b><span></span></button>
+      </div>
+    </div>
+    <p class="tries" id="janBest"></p>
+    <section class="how">
+      <h2>遊び方</h2>
+      <ol>
+        <li><p>3・2・1のあと、相手の手（グー・チョキ・パー）と、「勝って！」「負けて！」「あいこで！」のどれかが出ます。</p></li>
+        <li><p>言われたとおりになる手を、下のボタンから出します。たとえば相手がグーで「負けて！」なら、チョキが正解です。</p></li>
+        <li><p>30秒で正解した数が結果です。</p></li>
+      </ol>
+      <div class="tips"><div>まちがえると、のこり時間が1秒へります。</div><div>「負けて！」がいちばんまちがえやすい。あわてずに。</div><div>結果を卓で見せ合って、一番の人を決めよう。</div></div>
+    </section>
+  </div>
+</section>
+
+<!-- ================= 10をつくれ ================= -->
+<section class="view" id="v-ten">
+  <div class="wrap">
+    <div class="top"><a class="backlink" href="#">‹ メニュー</a></div>
+    <h1>10をつくれ</h1>
+    <p class="cue">足して10になる2つの数をタッチ。30秒で何組つくれる？</p>
+    <div class="gbox">
+      <div class="ghead"><div><span>のこり</span><b id="tenTime">30.0</b></div><div><span>組</span><b id="tenScore">0</b></div></div>
+      <div class="garea"><div class="tengrid" id="tenGrid"></div><button class="gover" id="tenOver" type="button"><b></b><span></span></button></div>
+    </div>
+    <p class="tries" id="tenBest"></p>
+    <section class="how">
+      <h2>遊び方</h2>
+      <ol>
+        <li><p>3・2・1のあと、1〜9の数字が16個並びます。</p></li>
+        <li><p>足して10になる2つ（1と9、3と7、5と5など）を、1つずつ順にタッチします。そろうと消えて、新しい数字が出てきます。</p></li>
+        <li><p>30秒でつくった組の数が結果です。</p></li>
+      </ol>
+      <div class="tips"><div>足して10にならない2つを押すと、のこり時間が1秒へります。</div><div>1つ目をえらび直したいときは、もう一度押すと取り消せます。</div><div>結果を卓で見せ合って、一番の人を決めよう。</div></div>
+    </section>
+  </div>
+</section>
+
+<!-- ================= 瞬間カウント ================= -->
+<section class="view" id="v-flash">
+  <div class="wrap">
+    <div class="top"><a class="backlink" href="#">‹ メニュー</a></div>
+    <h1>瞬間カウント</h1>
+    <p class="cue">一瞬だけ出る丸の数を当てよう。10問で何問正解できる？</p>
+    <div class="gbox">
+      <div class="ghead"><div><span>問題</span><b id="flashQ">1/10</b></div><div><span>正解</span><b id="flashScore">0</b></div></div>
+      <div class="garea">
+        <div class="flashbox" id="flashBox"></div>
+        <p class="flashmsg" id="flashMsg"></p>
+        <div class="irobtns wait" id="flashBtns"><button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button></div>
+        <button class="gover" id="flashOver" type="button"><b></b><span></span></button>
+      </div>
+    </div>
+    <p class="tries" id="flashBest"></p>
+    <section class="how">
+      <h2>遊び方</h2>
+      <ol>
+        <li><p>3・2・1のあと、丸が一瞬だけ出て消えます。</p></li>
+        <li><p>丸がいくつあったかを、下の4つからえらびます。答え合わせで、もう一度丸が出ます。</p></li>
+        <li><p>10問のうち正解した数が結果です。問題が進むほど、丸が増えて、出ている時間も短くなります。</p></li>
+      </ol>
+      <div class="tips"><div>1つずつ数えるより、「3つと3つ」のように固まりで見るのがコツです。</div><div>結果を卓で見せ合って、一番の人を決めよう。</div></div>
+    </section>
+  </div>
+</section>
+
+<!-- ================= スライドパズル ================= -->
+<section class="view" id="v-slide">
+  <div class="wrap">
+    <div class="top"><a class="backlink" href="#">‹ メニュー</a></div>
+    <h1>スライドパズル</h1>
+    <p class="cue">数字のタイルをすべらせて、1〜8の順に並べよう。タイムで勝負！</p>
+    <div class="gbox">
+      <div class="ghead"><div><span>タイム</span><b id="slideTime">0.0</b></div><div><span>手数</span><b id="slideMoves">0</b></div></div>
+      <div class="garea"><div class="slidebox" id="slideBox"></div><button class="gover" id="slideOver" type="button"><b></b><span></span></button></div>
+    </div>
+    <p class="tries" id="slideBest"></p>
+    <section class="how">
+      <h2>遊び方</h2>
+      <ol>
+        <li><p>3・2・1のあと、タイルがばらばらになります。</p></li>
+        <li><p>空いているマスと同じ列か行のタイルを押すと、空きマスの方へすべります（あいだのタイルもまとめて動きます）。</p></li>
+        <li><p>左上から 1・2・3、4・5・6、7・8 の順に並べたら完成。完成までのタイムが結果です。短いほど勝ち！</p></li>
+      </ol>
+      <div class="tips"><div>正しい場所に入ったタイルには、緑のふちがつきます。</div><div>まず上の段（1・2・3）をそろえてから、残りを考えるのがコツです。</div><div>結果を卓で見せ合って、一番の人を決めよう。</div></div>
+    </section>
+  </div>
+</section>
+
 <!-- ================= おみくじ ================= -->
 <section class="view" id="v-kuji">
   <div class="wrap">
@@ -1229,7 +1593,9 @@ const fmtMS = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 /* ---------- 画面の切り替え ---------- */
 const TITLES = { menu: "忘年会スマホゲーム", pen: "ペンライト・サバイバル", wolf: "ワードウルフ", flip: "以心伝心フリップ", bell: "スマホ・ハンドベル", stop: "10秒ぴったりストップ", bingo: "スマホビンゴ", mc: "ビンゴ抽選（司会用）",
   guess: "お題当て", draw: "お絵かき当て", koko: "古今東西", spin: "指名ルーレット", tap: "連打チャレンジ", react: "反射神経テスト", kuji: "2027年のおみくじ", cheer: "歓声メーター（司会用）",
-  num: "数字タッチ", odd: "色ちがい探し", iro: "色と文字", mole: "もぐらたたき", pair: "神経衰弱", seq: "順番おぼえ" };
+  num: "数字タッチ", odd: "色ちがい探し", iro: "色と文字", mole: "もぐらたたき", pair: "神経衰弱", seq: "順番おぼえ",
+  flick: "矢印フリック", catch: "プレゼントキャッチ", tower: "積み上げタワー", slot: "目押しスロット", balloon: "風船ぴったり",
+  calc: "暗算ダッシュ", jan: "後出しじゃんけん", ten: "10をつくれ", flash: "瞬間カウント", slide: "スライドパズル" };
 const onEnter = {}, onLeave = {};
 function route() {
   let k = location.hash.replace(/^#\/?/, "") || "menu";
@@ -2529,6 +2895,527 @@ function solo(key, o) {
     light(i, 200);
     pos++;
     if (pos === seq.length) { phase = "wait"; nowEl.textContent = "OK!"; later(round, 900); }
+  });
+}
+
+/* ================= ひとりで挑戦（さらに追加の10個）の共通部品 ================= */
+// パソコンのキーボードでも遊べるように。そのゲームの画面にいるときだけ受ける
+function onKey(key, fn, type = "keydown") { document.addEventListener(type, e => { if (cur === key && !e.altKey && !e.ctrlKey && !e.metaKey) fn(e); }); }
+// 30秒勝負の残り時間。まちがえたら penalty() で1秒へらす
+function timer30(el, onEnd) {
+  const LEN = 30;
+  let t0 = 0, pen = 0, iv = 0;
+  function tick() {
+    const left = LEN - (performance.now() - t0) / 1000 - pen;
+    if (left <= 0) { el.textContent = "0.0"; onEnd(); return; }
+    el.textContent = left.toFixed(1); el.classList.toggle("alert", left <= 5);
+  }
+  return {
+    reset() { clearInterval(iv); iv = 0; pen = 0; el.textContent = LEN.toFixed(1); el.classList.remove("alert"); },
+    start() { t0 = performance.now(); pen = 0; iv = setInterval(tick, 50); },
+    stop() { clearInterval(iv); iv = 0; },
+    penalty() { pen++; replay(el, "pen"); tick(); }
+  };
+}
+const okSnd = (f = 880) => { Snd.beep(f, .06, .08, "triangle"); buzz(15); };
+const ngSnd = () => { Snd.beep(170, .14, .1, "sawtooth"); buzz(80); };
+
+/* ================= 矢印フリック ================= */
+{
+  const pad = $("flickPad"), lab = $("flickLabel"), sc = $("flickScore");
+  let ok = 0, want = -1, prev = "", sx = 0, sy = 0, pid = null, used = false;
+  const T = timer30($("flickTime"), () => g.finish(ok));
+  // 向き：0 上 / 1 右 / 2 下 / 3 左。「ぎゃく！」は5回に2回
+  function ask() {
+    let d, rev;
+    do { d = rand(4); rev = rand(100) < 40; } while (`${d}${rev}` === prev);
+    prev = `${d}${rev}`;
+    want = rev ? (d + 2) % 4 : d;
+    pad.style.setProperty("--r", d * 90 + "deg");
+    pad.classList.toggle("rev", rev);
+    lab.textContent = rev ? "ぎゃく！" : "そのまま";
+  }
+  function answer(d) {
+    if (g.state !== "run") return;
+    if (d === want) { ok++; sc.textContent = ok; replay(pad, "okf"); okSnd(); }
+    else { replay(pad, "ngf"); ngSnd(); T.penalty(); if (g.state !== "run") return; }
+    ask();
+  }
+  const g = solo("flick", {
+    fmt: v => v + "問",
+    comment: v => v >= 30 ? "フリック名人！" : v >= 22 ? "すごい！" : v >= 15 ? "なかなか！" : v >= 8 ? "まずまず" : "逆にだまされた…？",
+    reset() { ok = 0; prev = ""; want = -1; pid = null; sc.textContent = "0"; T.reset(); pad.classList.remove("rev"); pad.style.setProperty("--r", "0deg"); lab.textContent = "そのまま"; },
+    start() { ask(); T.start(); },
+    stop() { T.stop(); }
+  });
+  // 指を30px以上動かしたら、動いた向きで答える（1回はらうごとに1回だけ）
+  pad.addEventListener("pointerdown", e => { e.preventDefault(); pid = e.pointerId; sx = e.clientX; sy = e.clientY; used = false; try { pad.setPointerCapture(pid); } catch (x) {} });
+  pad.addEventListener("pointermove", e => {
+    if (e.pointerId !== pid || used) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.hypot(dx, dy) < 30) return;
+    used = true;
+    answer(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 1 : 3) : (dy > 0 ? 2 : 0));
+  });
+  const end = e => { if (e.pointerId === pid) pid = null; };
+  pad.addEventListener("pointerup", end); pad.addEventListener("pointercancel", end);
+  onKey("flick", e => {
+    const d = { ArrowUp: 0, ArrowRight: 1, ArrowDown: 2, ArrowLeft: 3 }[e.key];
+    if (d == null || g.state !== "run") return;
+    e.preventDefault(); if (!e.repeat) answer(d);
+  });
+}
+
+/* ================= プレゼントキャッチ ================= */
+{
+  const box = $("catchBox"), bk = $("catchBasket"), tm = $("catchTime"), sc = $("catchScore"), LEN = 30, PTS = { gift: 1, star: 3, bomb: -3 };
+  const GIFT = ["var(--A)", "var(--B)", "var(--D)", "var(--E)"];
+  let W = 0, IW = 0, BW = 0, bx = 0, items = [], t0 = 0, iv = 0, nextAt = 0, score = 0;
+  const place = () => { bk.style.left = (bx - BW / 2) + "px"; };
+  function moveTo(clientX) { const r = box.getBoundingClientRect(); bx = clamp(clientX - r.left, BW / 2, W - BW / 2); place(); }
+  function spawn(el) {
+    const r = rand(100), kind = el > 2 && r < 20 ? "bomb" : r >= 90 ? "star" : "gift";
+    const p = Math.min(1, el / LEN), fall = (2.6 - 1.1 * p) * (kind === "star" ? .8 : 1);   // 上から下まで落ちる秒数
+    const d = document.createElement("i");
+    d.className = "ci " + kind;
+    if (kind === "gift") d.style.setProperty("--g", GIFT[rand(GIFT.length)]);
+    d.style.transform = `translate(-999px,-999px)`;
+    box.append(d);
+    items.push({ el: d, kind, x: IW / 2 + rand(Math.max(1, Math.round(W - IW))), t: performance.now(), v: (box.clientHeight + IW) / fall, done: false });
+  }
+  function pop(it, y) {
+    const pts = PTS[it.kind], f = document.createElement("em");
+    score = Math.max(0, score + pts); sc.textContent = score;
+    f.className = "cf" + (pts < 0 ? " minus" : ""); f.textContent = pts > 0 ? "+" + pts : "−" + -pts;
+    f.style.left = (it.x - 14) + "px"; f.style.top = (y - 10) + "px";
+    box.append(f); setTimeout(() => f.remove(), 650);
+    if (pts < 0) { ngSnd(); } else if (pts > 1) { Snd.bell(1568); buzz(20); } else okSnd(760 + rand(160));
+    replay(bk, "bump");
+  }
+  function tick() {
+    const now = performance.now(), el = (now - t0) / 1000, left = LEN - el, H = box.clientHeight;
+    if (left <= 0) { tm.textContent = "0.0"; g.finish(score); return; }
+    tm.textContent = left.toFixed(1); tm.classList.toggle("alert", left <= 5);
+    if (now >= nextAt) { spawn(el); nextAt = now + 720 - 340 * Math.min(1, el / LEN) + rand(220); }
+    const top = bk.offsetTop;   // カゴのふちの高さ
+    items = items.filter(it => {
+      const y = (now - it.t) / 1000 * it.v - IW;   // アイテムの上の端
+      if (!it.done && y + IW >= top + 4) {
+        it.done = true;
+        if (Math.abs(it.x - bx) <= BW / 2 + IW * .25) { pop(it, top); it.el.remove(); return false; }
+      }
+      if (y > H) { it.el.remove(); return false; }
+      it.el.style.transform = `translate(${it.x - IW / 2}px,${y}px)`;
+      return true;
+    });
+  }
+  const clear = () => { items.forEach(it => it.el.remove()); items = []; };
+  const g = solo("catch", {
+    fmt: v => v + "点",
+    comment: v => v >= 40 ? "キャッチ名人！" : v >= 30 ? "すごい！" : v >= 20 ? "なかなか！" : v >= 10 ? "まずまず" : "カゴが重かった…？",
+    reset() { clear(); score = 0; sc.textContent = "0"; tm.textContent = LEN.toFixed(1); tm.classList.remove("alert"); bk.style.left = ""; },
+    start() {
+      W = box.clientWidth; IW = Math.round(W * .13); BW = bk.offsetWidth; bx = W / 2; place();
+      box.style.setProperty("--iw", IW + "px");
+      t0 = performance.now(); nextAt = t0 + 300; iv = setInterval(tick, 30);
+    },
+    stop() { clearInterval(iv); iv = 0; clear(); }
+  });
+  box.addEventListener("pointerdown", e => { if (g.state !== "run") return; e.preventDefault(); try { box.setPointerCapture(e.pointerId); } catch (x) {} moveTo(e.clientX); });
+  box.addEventListener("pointermove", e => { if (g.state === "run") moveTo(e.clientX); });
+  onKey("catch", e => {
+    const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (!d || g.state !== "run") return;
+    e.preventDefault(); bx = clamp(bx + d * W * .09, BW / 2, W - BW / 2); place();
+  });
+}
+
+/* ================= 積み上げタワー ================= */
+{
+  const box = $("towerBox"), world = $("towerWorld"), lv = $("towerLevel"), pf = $("towerPerfect"), BH = 26;
+  let W = 0, H = 0, top = null, mv = null, n = 0, perfect = 0, t0 = 0, dir = 1, v = 0, raf = 0, endT = 0, busy = false;
+  const hue = k => (200 + k * 14) % 360;
+  function block(x, w, y, k, cls) {
+    const d = document.createElement("i");
+    d.className = "tb" + (cls ? " " + cls : "");
+    d.style.cssText = `left:${x}px;width:${w}px;bottom:${y}px;background:${k < 0 ? "#3a4158" : `hsl(${hue(k)},72%,58%)`}`;
+    world.append(d);
+    return d;
+  }
+  // 動くブロックの位置は、時刻から決める（画面の描きかえが遅れても、判定はずれない）
+  function xAt(t) {
+    const span = mv.x1 - mv.x0, d = (t - t0) / 1000 * v, p = d % (2 * span), x = p < span ? p : 2 * span - p;
+    return dir > 0 ? mv.x0 + x : mv.x1 - x;
+  }
+  function spawn() {
+    // ブロックは、塔の左の外から右の外まで動く（端で落とすと乗らない）。往復が短すぎないよう、幅の8割以上は動かす
+    let x0 = top.x - top.w - 10, x1 = top.x + top.w + 10;
+    if (x1 - x0 < W * .8) { const e = (W * .8 - (x1 - x0)) / 2; x0 -= e; x1 += e; }
+    mv = { w: top.w, y: (n + 1) * BH, x0, x1 };
+    dir = n % 2 ? -1 : 1; t0 = performance.now();
+    v = W * Math.min(1.3, .55 + n * .035);   // 1秒に動く距離。高くなるほど速く
+    mv.el = block(xAt(t0), mv.w, mv.y, n + 1);
+    // 塔が高くなったら、てっぺんが見えるように全体を下へずらす
+    world.style.transform = `translateY(${Math.max(0, mv.y + BH - H * .55)}px)`;
+  }
+  function frame() { if (mv && !busy) mv.el.style.left = xAt(performance.now()) + "px"; raf = requestAnimationFrame(frame); }
+  function drop() {
+    if (g.state !== "run" || busy || !mv) return;
+    let x = xAt(performance.now());
+    const hit = Math.abs(x - top.x) <= Math.max(3, W * .012);   // ほぼ真上なら「ぴったり」
+    if (hit) x = top.x;
+    const L = Math.max(x, top.x), R = Math.min(x + mv.w, top.x + top.w);
+    mv.el.style.left = x + "px";
+    if (R - L < 1) {   // 乗らなかった：落ちて終わり
+      busy = true; mv.el.classList.add("fall"); ngSnd();
+      endT = setTimeout(() => g.finish(n), 750);
+      return;
+    }
+    // はみ出た部分を切り落とす
+    for (const [a, b] of [[x, L], [R, x + mv.w]]) if (b - a >= 1) { const f = block(a, b - a, mv.y, n + 1, "fall"); setTimeout(() => f.remove(), 800); }
+    mv.el.style.left = L + "px"; mv.el.style.width = (R - L) + "px";
+    top = { x: L, w: R - L }; n++; lv.textContent = n;
+    if (hit) { perfect++; pf.textContent = perfect; mv.el.classList.add("pf"); Snd.bell(880 + Math.min(perfect, 12) * 60); buzz(30); }
+    else { Snd.beep(330 + Math.min(n, 40) * 12, .06, .08, "triangle"); buzz(15); }
+    spawn();
+  }
+  const g = solo("tower", {
+    fmt: v => v + "段",
+    comment: v => v >= 40 ? "匠の技！" : v >= 28 ? "すごい！" : v >= 18 ? "なかなか！" : v >= 10 ? "まずまず" : "もう少し慎重に…",
+    reset() { clearTimeout(endT); busy = false; mv = null; n = 0; perfect = 0; lv.textContent = "0"; pf.textContent = "0"; world.textContent = ""; world.style.transform = ""; },
+    start() {
+      W = box.clientWidth; H = box.clientHeight;
+      const w = Math.round(W * .6);
+      top = { x: (W - w) / 2, w }; block(top.x, w, 0, -1);
+      spawn(); raf = requestAnimationFrame(frame);
+    },
+    stop() { cancelAnimationFrame(raf); raf = 0; clearTimeout(endT); }
+  });
+  onTap(box, ".towerbox", drop);
+  onKey("tower", e => { if ((e.key === " " || e.key === "Enter") && g.state === "run") { e.preventDefault(); if (!e.repeat) drop(); } });
+}
+
+/* ================= 目押しスロット ================= */
+{
+  const SY = [["7", "#d8352a"], ["★", "#d49a00"], ["福", "#1f5fbf"], ["鈴", "#1e8a3c"], ["鯛", "#c2185b"]];
+  const STRIPS = [[0, 3, 1, 2, 4, 3, 1, 2], [0, 2, 4, 1, 3, 2, 4, 3], [0, 4, 2, 3, 1, 4, 3, 1]], L = 8, ROUNDS = 5;
+  const reels = [...document.querySelectorAll("#slotWin .reel")], btns = [...$("slotBtns").children], rd = $("slotRound"), sc = $("slotScore"), msg = $("slotMsg");
+  // 絵柄の帯は3周分つなげておき、まん中の1周を窓から見せる
+  const strips = reels.map((r, k) => {
+    const s = r.querySelector(".strip");
+    for (let j = 0; j < L * 3; j++) { const b = document.createElement("b"), [t, c] = SY[STRIPS[k][j % L]]; b.textContent = t; b.style.color = c; s.append(b); }
+    return s;
+  });
+  let round = 0, score = 0, spin = [], raf = 0, tmo = 0;
+  // 帯の位置（絵柄いくつ分か）は時刻から決める。絵柄は上から下へ流れる
+  const posAt = (k, t) => { const s = spin[k], p = s.o0 - (t - s.t0) / 1000 * s.v; return ((p % L) + L) % L; };
+  const paint = (k, p) => { strips[k].style.transform = `translateY(${-(L + p) / (L * 3) * 100}%)`; };
+  const center = k => STRIPS[k][(spin[k].stop + 1) % L];   // 止まった位置の、まん中の絵柄
+  function spinAll() {
+    round++; rd.textContent = `${round}/${ROUNDS}`;
+    msg.textContent = "ストップを押して、まん中の列をそろえよう";
+    const t = performance.now(), v = 5.5 + (round - 1) * .6;   // 1秒に流れる絵柄の数
+    spin = reels.map((_, k) => ({ o0: rand(L), t0: t, v: v * (1 + k * .05), stop: null }));
+    reels.forEach(r => r.classList.remove("settle", "hit"));
+    btns.forEach(b => b.classList.add("on"));
+  }
+  function frame() { const t = performance.now(); spin.forEach((s, k) => { if (s.stop == null) paint(k, posAt(k, t)); }); raf = requestAnimationFrame(frame); }
+  function stopReel(k) {
+    const s = spin[k];
+    if (!s || s.stop != null) return;
+    s.stop = Math.floor(posAt(k, performance.now()));   // 流れる向きの、すぐ次の位置で止まる
+    reels[k].classList.add("settle"); paint(k, s.stop);
+    btns[k].classList.remove("on");
+    Snd.beep(330, .05, .08, "square"); buzz(20);
+    if (spin.every(x => x.stop != null)) judge();
+  }
+  function judge() {
+    const c = spin.map((_, k) => center(k));
+    let pts = 0, text = "ざんねん… 0点";
+    if (c[0] === c[1] && c[1] === c[2]) {
+      pts = c[0] === 0 ? 50 : c[0] === 1 ? 30 : 20;
+      text = `${SY[c[0]][0]}がそろった！ +${pts}点`;
+      reels.forEach(r => r.classList.add("hit"));
+      if (pts >= 50) Snd.fanfare(); else Snd.ding();
+      buzz([60, 30, 60]);
+    } else if (c[0] === c[1] || c[1] === c[2] || c[0] === c[2]) {
+      pts = 5; text = "2つそろった！ +5点";
+      c.forEach((x, k) => { if (c.filter(y => y === x).length === 2) reels[k].classList.add("hit"); });
+      Snd.beep(784, .08, .08, "triangle");
+    } else Snd.beep(220, .12, .08, "triangle");
+    score += pts; sc.textContent = score; msg.textContent = text;
+    tmo = setTimeout(() => { if (round >= ROUNDS) g.finish(score); else spinAll(); }, pts >= 20 ? 1600 : 1200);
+  }
+  const g = solo("slot", {
+    fmt: v => v + "点",
+    comment: v => v >= 150 ? "大当たり連発！" : v >= 90 ? "すごい！" : v >= 50 ? "なかなか！" : v >= 20 ? "まずまず" : "今日はツイてない…",
+    reset() {
+      clearTimeout(tmo); round = 0; score = 0; spin = [];
+      rd.textContent = `1/${ROUNDS}`; sc.textContent = "0"; msg.textContent = "";
+      reels.forEach((r, k) => { r.classList.remove("settle", "hit"); paint(k, 0); });
+      btns.forEach(b => b.classList.remove("on"));
+    },
+    start() { spinAll(); raf = requestAnimationFrame(frame); },
+    stop() { cancelAnimationFrame(raf); raf = 0; clearTimeout(tmo); }
+  });
+  onTap($("slotBtns"), "button", b => { if (g.state === "run") stopReel(+b.dataset.r); });
+}
+
+/* ================= 風船ぴったり ================= */
+{
+  const box = $("balBox"), ball = $("balBall"), tgt = $("balTarget"), msg = $("balMsg"), rd = $("balRound"), sc = $("balScore"), ROUNDS = 5, S0 = .12;
+  let round = 0, score = 0, T = 0, k = 0, tPop = 0, t0 = 0, phase = "", raf = 0, tmo = 0, popT = 0, pid = null, beepAt = 0;
+  // 押した時間 t 秒で、大きさ S0 + k·t^1.6（だんだん速くふくらむ）
+  const sAt = t => S0 + k * Math.pow(Math.max(0, t - t0) / 1000, 1.6);
+  const setS = s => ball.style.setProperty("--s", s);
+  function ready() {
+    round++; rd.textContent = `${round}/${ROUNDS}`;
+    T = .42 + rand(41) / 100;                      // 目標の大きさ（枠の 42〜82%）
+    const sec = 1.1 + rand(10) / 10;               // 目標の大きさになるまでの秒数（毎回ちがう）
+    k = (T - S0) / Math.pow(sec, 1.6);
+    tPop = Math.pow((T * 1.2 - S0) / k, 1 / 1.6) * 1000;   // 目標より2割大きくなったら割れる
+    tgt.style.setProperty("--s", T); setS(S0); ball.className = "balloon";
+    msg.textContent = "押しているあいだ ふくらむよ"; phase = "ready";
+  }
+  function frame() {
+    if (phase !== "blow") return;
+    const now = performance.now(), s = sAt(now);
+    setS(s);
+    if (now >= beepAt) { Snd.beep(240 + s * 700, .05, .035, "sine"); beepAt = now + 110; }
+    raf = requestAnimationFrame(frame);
+  }
+  function press() {
+    if (g.state !== "run" || phase !== "ready") return;
+    phase = "blow"; t0 = performance.now(); beepAt = 0; msg.textContent = "";
+    popT = setTimeout(burst, tPop);
+    raf = requestAnimationFrame(frame);
+  }
+  function burst() {
+    if (phase !== "blow") return;
+    phase = "done"; cancelAnimationFrame(raf); clearTimeout(popT);
+    setS(T * 1.2); ball.classList.add("pop");
+    Snd.noise(1800, .25, .9); Snd.noise(600, .3, .6, .02); buzz([60, 30, 60]);
+    msg.textContent = "パン！ 割れちゃった… 0点";
+    tmo = setTimeout(next, 1400);
+  }
+  function release() {
+    if (phase !== "blow") return;
+    const now = performance.now();
+    if (now - t0 >= tPop) { burst(); return; }
+    phase = "done"; cancelAnimationFrame(raf); clearTimeout(popT);
+    const s = sAt(now), pts = Math.max(0, Math.round(100 - Math.abs(s - T) / T * 300));
+    setS(s); score += pts; sc.textContent = score;
+    msg.textContent = pts >= 95 ? `ぴったり！ ${pts}点` : s < T ? `ちょっと小さい… ${pts}点` : `ちょっと大きい… ${pts}点`;
+    if (pts >= 90) Snd.ding(); else Snd.beep(520, .08, .08, "triangle");
+    tmo = setTimeout(next, 1300);
+  }
+  const next = () => { if (round >= ROUNDS) g.finish(score); else ready(); };
+  const g = solo("balloon", {
+    fmt: v => v + "点",
+    comment: v => v >= 460 ? "ぴったり職人！" : v >= 400 ? "すごい！" : v >= 320 ? "なかなか！" : v >= 220 ? "まずまず" : "風船こわい…",
+    reset() { round = 0; score = 0; phase = ""; rd.textContent = `1/${ROUNDS}`; sc.textContent = "0"; msg.textContent = ""; tgt.style.setProperty("--s", .6); setS(S0); ball.className = "balloon"; },
+    start() { ready(); },
+    stop() { cancelAnimationFrame(raf); raf = 0; clearTimeout(tmo); clearTimeout(popT); phase = ""; }
+  });
+  box.addEventListener("pointerdown", e => { if (g.state !== "run") return; e.preventDefault(); pid = e.pointerId; try { box.setPointerCapture(pid); } catch (x) {} press(); });
+  const up = e => { if (e.pointerId !== pid) return; pid = null; release(); };
+  box.addEventListener("pointerup", up); box.addEventListener("pointercancel", up); box.addEventListener("lostpointercapture", up);
+  box.addEventListener("contextmenu", e => e.preventDefault());   // 長押しでメニューが出ないように
+  onKey("balloon", e => { if (e.key === " " && g.state === "run") { e.preventDefault(); if (!e.repeat) press(); } });
+  onKey("balloon", e => { if (e.key === " ") release(); }, "keyup");
+}
+
+/* ================= 暗算ダッシュ ================= */
+{
+  const ex = $("calcExpr"), q = $("calcQ"), sc = $("calcScore"), btns = [...$("calcBtns").children];
+  const r = (a, b) => a + rand(b - a + 1);   // a〜b のどれか
+  let ok = 0, ans = 0, prev = "";
+  const T = timer30($("calcTime"), () => g.finish(ok));
+  // 正解するほどむずかしく：足し算 → 引き算 → かけ算 → 2けた同士
+  function ask() {
+    let a, b, op, s;
+    do {
+      const p = rand(100);
+      if (ok < 4) { a = r(1, 9); b = r(1, 9); op = "+"; }
+      else if (ok < 8) { if (p < 50) { a = r(11, 39); b = r(2, 9); op = "+"; } else { a = r(11, 19); b = r(2, 9); op = "−"; } }
+      else if (ok < 14) { if (p < 50) { a = r(2, 9); b = r(2, 9); op = "×"; } else { a = r(21, 59); b = r(3, 9); op = p < 75 ? "+" : "−"; } }
+      else if (p < 30) { a = r(3, 9); b = r(3, 9); op = "×"; }
+      else if (p < 65) { a = r(12, 49); b = r(12, 49); op = "+"; }
+      else { a = r(31, 89); b = r(11, 29); op = "−"; }
+      s = `${a} ${op} ${b}`;
+    } while (s === prev);
+    prev = s;
+    ans = op === "+" ? a + b : op === "−" ? a - b : a * b;
+    // まちがいの選択肢は、答えに近い数（±1・±2・±10、かけ算は ±かける数 も）
+    const near = shuffle([1, -1, 2, -2, 10, -10, ...(op === "×" ? [a, -a, b, -b] : [3, -3])].map(d => ans + d))
+      .filter((v, i, arr) => v > 0 && v !== ans && arr.indexOf(v) === i);
+    const ch = shuffle([ans, ...near.slice(0, 3)]);
+    ex.textContent = s;
+    btns.forEach((b, i) => { b.textContent = ch[i]; b.dataset.v = ch[i]; });
+  }
+  const g = solo("calc", {
+    fmt: v => v + "問",
+    comment: v => v >= 28 ? "計算マシーン！" : v >= 20 ? "すごい！" : v >= 14 ? "なかなか！" : v >= 7 ? "まずまず" : "指を使ってもいいよ…",
+    reset() { ok = 0; prev = ""; sc.textContent = "0"; T.reset(); ex.textContent = "？"; btns.forEach(b => { b.textContent = ""; delete b.dataset.v; }); },
+    start() { ask(); T.start(); },
+    stop() { T.stop(); }
+  });
+  onTap($("calcBtns"), "button", b => {
+    if (g.state !== "run" || b.dataset.v == null) return;
+    if (+b.dataset.v === ans) { ok++; sc.textContent = ok; replay(q, "okf"); okSnd(); }
+    else { replay(q, "ngf"); ngSnd(); T.penalty(); if (g.state !== "run") return; }
+    ask();
+  });
+}
+
+/* ================= 後出しじゃんけん ================= */
+{
+  const HANDS = ["✊", "✌️", "✋"], NAMES = ["グー", "チョキ", "パー"], ORD = [["win", "勝って！"], ["lose", "負けて！"], ["draw", "あいこで！"]];
+  const hand = $("janHand"), ord = $("janOrder"), q = $("janQ"), sc = $("janScore");
+  let ok = 0, want = -1, prev = "";
+  const T = timer30($("janTime"), () => g.finish(ok));
+  // 手：0 グー / 1 チョキ / 2 パー。c に勝つ手は (c+2)%3、c に負ける手は (c+1)%3
+  function ask() {
+    let c, o;
+    do { c = rand(3); const p = rand(100); o = p < 40 ? 0 : p < 80 ? 1 : 2; } while (`${c}-${o}` === prev);
+    prev = `${c}-${o}`;
+    want = o === 0 ? (c + 2) % 3 : o === 1 ? (c + 1) % 3 : c;
+    hand.textContent = HANDS[c]; hand.setAttribute("aria-label", "相手は" + NAMES[c]);
+    ord.textContent = ORD[o][1]; ord.className = "order " + ORD[o][0];
+  }
+  const g = solo("jan", {
+    fmt: v => v + "問",
+    comment: v => v >= 28 ? "じゃんけん王！" : v >= 20 ? "すごい！" : v >= 14 ? "なかなか！" : v >= 7 ? "まずまず" : "頭がこんがらがった…？",
+    reset() { ok = 0; prev = ""; want = -1; sc.textContent = "0"; T.reset(); hand.textContent = "✊"; ord.textContent = "勝って！"; ord.className = "order win"; },
+    start() { ask(); T.start(); },
+    stop() { T.stop(); }
+  });
+  onTap($("janBtns"), "button", b => {
+    if (g.state !== "run") return;
+    if (+b.dataset.h === want) { ok++; sc.textContent = ok; replay(q, "okf"); okSnd(); }
+    else { replay(q, "ngf"); ngSnd(); T.penalty(); if (g.state !== "run") return; }
+    ask();
+  });
+}
+
+/* ================= 10をつくれ ================= */
+{
+  const grid = $("tenGrid"), sc = $("tenScore"), N = 16, cells = [];
+  for (let i = 0; i < N; i++) { const b = document.createElement("button"); b.type = "button"; b.className = "tc"; b.dataset.i = i; cells.push(b); grid.append(b); }
+  let ok = 0, sel = null, val = [];
+  const T = timer30($("tenTime"), () => g.finish(ok));
+  const hasPair = () => { const c = Array(10).fill(0); val.forEach(v => c[v]++); return [1, 2, 3, 4].some(v => c[v] && c[10 - v]) || c[5] >= 2; };
+  // idx のマスに新しい数を入れる。盤のどこかに「足して10」が必ず残るようにする
+  function fill(idx) {
+    idx.forEach(i => { val[i] = 1 + rand(9); });
+    if (!hasPair()) { const i = idx[rand(idx.length)], others = val.map((_, j) => j).filter(j => j !== i); val[i] = 10 - val[others[rand(others.length)]]; }
+    idx.forEach(i => { cells[i].textContent = val[i]; replay(cells[i], "pop"); });
+  }
+  const g = solo("ten", {
+    fmt: v => v + "組",
+    comment: v => v >= 22 ? "10の達人！" : v >= 16 ? "すごい！" : v >= 11 ? "なかなか！" : v >= 6 ? "まずまず" : "落ち着いて探そう",
+    reset() { ok = 0; sel = null; val = []; sc.textContent = "0"; T.reset(); cells.forEach(c => { c.textContent = ""; c.className = "tc"; }); },
+    start() { fill(cells.map((_, i) => i)); T.start(); },
+    stop() { T.stop(); }
+  });
+  onTap(grid, ".tc", b => {
+    if (g.state !== "run") return;
+    const i = +b.dataset.i;
+    if (sel === null) { sel = i; b.classList.add("sel"); Snd.beep(600, .04, .05, "triangle"); return; }
+    if (sel === i) { sel = null; b.classList.remove("sel"); return; }
+    const j = sel;
+    sel = null; cells[j].classList.remove("sel");
+    if (val[i] + val[j] === 10) { ok++; sc.textContent = ok; okSnd(700 + Math.min(ok, 30) * 15); fill([i, j]); }
+    else { replay(b, "ng"); replay(cells[j], "ng"); ngSnd(); T.penalty(); }
+  });
+}
+
+/* ================= 瞬間カウント ================= */
+{
+  const box = $("flashBox"), qn = $("flashQ"), sc = $("flashScore"), msg = $("flashMsg"), wrap = $("flashBtns"), btns = [...wrap.children], Q = 10;
+  const COLORS = ["var(--A)", "var(--B)", "var(--C)", "var(--D)", "var(--E)", "var(--F)"];
+  let q = 0, ok = 0, n = 0, phase = "", tmo = 0;
+  // 丸を k 個、重ならないように置く（中心どうしを枠の15%以上はなす）。置けた数を返す
+  function dots(k) {
+    box.textContent = "";
+    const pts = [], c = COLORS[rand(COLORS.length)];
+    for (let tries = 0; pts.length < k && tries < 3000; tries++) {
+      const x = 8 + rand(85), y = 8 + rand(85);
+      if (pts.every(([a, b]) => (a - x) ** 2 + (b - y) ** 2 > 225)) pts.push([x, y]);
+    }
+    pts.forEach(([x, y]) => { const d = document.createElement("i"); d.className = "fdot"; d.style.cssText = `left:${x}%;top:${y}%;--c:${c}`; box.append(d); });
+    return pts.length;
+  }
+  function blank() { wrap.classList.add("wait"); btns.forEach(b => { b.textContent = ""; b.className = ""; delete b.dataset.v; }); }
+  function next() {
+    if (q >= Q) { g.finish(ok); return; }
+    q++; qn.textContent = `${q}/${Q}`;
+    n = dots(3 + Math.floor((q - 1) * .9) + rand(3));   // 1問目 3〜5個 → 10問目 11〜13個
+    box.classList.remove("hide"); msg.textContent = "よく見て…"; blank(); phase = "show";
+    tmo = setTimeout(() => {
+      box.classList.add("hide");
+      const ch = [n, ...shuffle([-2, -1, 1, 2].map(d => n + d)).slice(0, 3)].sort((a, b) => a - b);
+      btns.forEach((b, i) => { b.textContent = ch[i]; b.dataset.v = ch[i]; });
+      wrap.classList.remove("wait"); msg.textContent = "いくつあった？"; phase = "ask";
+    }, 1000 - (q - 1) * 50);   // 出ている時間：1.0秒 → 0.55秒
+  }
+  const g = solo("flash", {
+    fmt: v => v + "問正解",
+    comment: v => v >= 10 ? "パーフェクト！" : v >= 8 ? "すごい！" : v >= 6 ? "なかなか！" : v >= 4 ? "まずまず" : "一瞬すぎた…？",
+    reset() { clearTimeout(tmo); q = 0; ok = 0; phase = ""; qn.textContent = `1/${Q}`; sc.textContent = "0"; msg.textContent = ""; box.textContent = ""; blank(); },
+    start() { next(); },
+    stop() { clearTimeout(tmo); phase = ""; }
+  });
+  onTap(wrap, "button", b => {
+    if (g.state !== "run" || phase !== "ask") return;
+    phase = "check";
+    if (+b.dataset.v === n) { ok++; sc.textContent = ok; b.className = "right"; msg.textContent = `正解！ ${n}個`; okSnd(); }
+    else { b.className = "wrong"; btns.find(x => +x.dataset.v === n).className = "right"; msg.textContent = `ざんねん… ${n}個でした`; ngSnd(); }
+    box.classList.remove("hide");   // 答え合わせで、もう一度見せる
+    tmo = setTimeout(next, 1200);
+  });
+}
+
+/* ================= スライドパズル ================= */
+{
+  const box = $("slideBox"), tm = $("slideTime"), mvEl = $("slideMoves"), tiles = [];
+  for (let i = 0; i < 8; i++) { const b = document.createElement("button"); b.type = "button"; b.className = "st"; b.dataset.t = i; b.innerHTML = `<span>${i + 1}</span>`; b.setAttribute("aria-label", `タイル${i + 1}`); tiles.push(b); box.append(b); }
+  let pos = [], empty = 8, t0 = 0, iv = 0, moves = 0;   // pos[タイル] = マスの番号（左上0〜右下8）
+  const solved = () => pos.every((p, i) => p === i);
+  function paint() { tiles.forEach((b, i) => { b.style.setProperty("--x", pos[i] % 3); b.style.setProperty("--y", Math.floor(pos[i] / 3)); b.classList.toggle("ok", pos[i] === i); }); }
+  // マス c のタイルを空きマスの方へすべらせる（同じ行か列なら、あいだのタイルもまとめて動く）
+  function slide(c) {
+    const er = Math.floor(empty / 3), ec = empty % 3, r = Math.floor(c / 3), cc = c % 3;
+    if (c === empty || (r !== er && cc !== ec)) return false;
+    const step = r === er ? (cc < ec ? -1 : 1) : (r < er ? -3 : 3);
+    for (let e = empty; e !== c; e += step) pos[pos.indexOf(e + step)] = e;
+    empty = c;
+    return true;
+  }
+  // そろった形から、でたらめに動かして崩す（必ず解ける）。60回以上動かし、6枚以上が場所ちがいになるまで
+  function scramble() {
+    pos = [0, 1, 2, 3, 4, 5, 6, 7]; empty = 8;
+    let last = -1;
+    for (let k = 0; k < 300 && (k < 60 || pos.filter((p, i) => p !== i).length < 6); k++) {
+      const er = Math.floor(empty / 3), ec = empty % 3;
+      const nb = [[er - 1, ec], [er + 1, ec], [er, ec - 1], [er, ec + 1]].filter(([a, b]) => a >= 0 && a < 3 && b >= 0 && b < 3).map(([a, b]) => a * 3 + b).filter(c => c !== last);
+      last = empty; slide(nb[rand(nb.length)]);
+    }
+  }
+  const g = solo("slide", {
+    lower: true,
+    fmt: v => (v / 10).toFixed(1) + "秒",
+    comment: v => v < 200 ? "天才！" : v < 450 ? "すごい！" : v < 900 ? "なかなか！" : v < 1800 ? "まずまず" : "のんびり完成",
+    reset() { pos = [0, 1, 2, 3, 4, 5, 6, 7]; empty = 8; moves = 0; tm.textContent = "0.0"; mvEl.textContent = "0"; paint(); },
+    start() { scramble(); paint(); t0 = performance.now(); iv = setInterval(() => { tm.textContent = ((performance.now() - t0) / 1000).toFixed(1); }, 100); },
+    stop() { clearInterval(iv); iv = 0; }
+  });
+  onTap(box, ".st", b => {
+    if (g.state !== "run") return;
+    if (!slide(pos[+b.dataset.t])) { replay(b.firstChild, "ng"); Snd.beep(180, .08, .06, "sawtooth"); return; }
+    moves++; mvEl.textContent = moves; paint();
+    Snd.beep(480 + rand(80), .04, .06, "triangle"); buzz(10);
+    if (solved()) { const v = Math.max(1, Math.round((performance.now() - t0) / 100)); tm.textContent = (v / 10).toFixed(1); g.finish(v); }
   });
 }
 
